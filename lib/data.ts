@@ -798,12 +798,12 @@ export type Department = {
 }
 
 export const departments: Department[] = [
-  { name: "교무처", teams: "학사지원팀 · 교원인사팀 · 학술지원팀", office: "본관 1층", ext: "1011~1012" },
-  { name: "학생지원처", teams: "장학지원팀 · 학생복지팀", office: "학생회관 1층", ext: "1021~1022" },
-  { name: "입학관리본부", teams: "입학팀", office: "본관 2층", ext: "1031" },
-  { name: "대외협력처", teams: "국제교류팀", office: "본관 3층", ext: "1041" },
-  { name: "총무처", teams: "총무팀 · 시설관리팀", office: "본관 지하 1층", ext: "1051" },
-  { name: "중앙도서관", teams: "학술정보운영팀", office: "중앙도서관 1층", ext: "1061" },
+  { name: "교무처", teams: "학사지원팀 · 교원인사팀 · 학술지원팀", office: "대학본부 1층", ext: "1011~1012" },
+  { name: "학생지원처", teams: "장학지원팀 · 학생복지팀", office: "제1학생회관 1층", ext: "1021~1022" },
+  { name: "입학관리본부", teams: "입학팀", office: "입학본부 1층", ext: "1031" },
+  { name: "대외협력처", teams: "국제교류팀", office: "산학협력관 2층", ext: "1041" },
+  { name: "총무처", teams: "총무팀 · 시설관리팀", office: "대학본부 지하 1층", ext: "1051" },
+  { name: "중앙도서관", teams: "학술정보운영팀", office: "도서관(본관) · 바게트관 1층", ext: "1061" },
 ]
 
 export type LegalDocument = {
