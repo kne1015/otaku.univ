@@ -17,7 +17,6 @@ type HeroAction = {
 
 type HeroSlide = {
   id: string
-  kind: "identity" | "notice"
   eyebrow: string
   title: string
   subtitle: string
@@ -29,22 +28,7 @@ type HeroSlide = {
 
 const slides: HeroSlide[] = [
   {
-    id: "identity",
-    kind: "identity",
-    eyebrow: "SINCE 2026 · OTAKU CAMPUS",
-    title: "Veritas in Otaku",
-    subtitle: "세상의 모든 덕질이 학문이 되는 곳",
-    description:
-      "애니 / 게임 / 보컬로이드 / 버츄얼 / 특촬 / 동방프로젝트 통합 캠퍼스",
-    actions: [
-      { label: "대학소개 보기", kind: "anchor", target: "#about" },
-      { label: "수강신청 바로가기", kind: "link", target: TIMETABLE_URL },
-    ],
-    overlay: "bg-gradient-to-br from-navy/95 via-navy/80 to-navy/60",
-  },
-  {
     id: "course-registration",
-    kind: "notice",
     eyebrow: "2027학년도 1학기 · 학사",
     title: "수강신청 안내",
     subtitle: "2027. 2. 3.(수) 09:00 ~ 2. 5.(금) 18:00",
@@ -58,7 +42,6 @@ const slides: HeroSlide[] = [
   },
   {
     id: "jeongsi",
-    kind: "notice",
     eyebrow: "2027학년도 정시모집 · 입학",
     title: "원서접수 안내",
     subtitle: "2027. 1. 4.(월) 09:00 ~ 1. 7.(목) 18:00",
@@ -72,7 +55,6 @@ const slides: HeroSlide[] = [
   },
   {
     id: "scholarship",
-    kind: "notice",
     eyebrow: "2027학년도 1학기 · 장학",
     title: "교내장학금 신청",
     subtitle: "2027. 1. 11.(월) 09:00 ~ 1. 22.(금) 18:00",
@@ -181,63 +163,91 @@ export function Hero() {
           <img
             src="/images/campus-hero.png"
             alt=""
-            className={cn(
-              "h-full w-full object-cover",
-              slide.kind === "identity" ? "" : "opacity-40 saturate-[0.8]",
-            )}
+            className="h-full w-full object-cover opacity-40 saturate-[0.8]"
           />
           <div className={cn("absolute inset-0", slide.overlay)} />
         </div>
       ))}
 
       <div className="relative mx-auto flex max-w-7xl flex-col px-4 pt-12 sm:px-6 sm:pt-16 lg:px-8 lg:pt-20">
-        {/* 슬라이드 무대 */}
-        <div className="grid min-h-[300px] sm:min-h-[340px] lg:min-h-[370px]">
-          {slides.map((slide, i) => {
-            const active = i === index
-            return (
-              <div
-                key={slide.id}
-                role="group"
-                aria-roledescription="slide"
-                aria-label={`${i + 1} / ${slides.length} · ${slide.title}`}
-                aria-hidden={!active}
-                inert={!active}
-                className={cn(
-                  "relative col-start-1 row-start-1 flex flex-col justify-center transition-all duration-700 ease-out",
-                  active
-                    ? "translate-y-0 opacity-100"
-                    : "pointer-events-none translate-y-3 opacity-0",
-                )}
-              >
-                {slide.watermark && (
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute right-0 top-1/2 hidden -translate-y-1/2 select-none font-serif text-[128px] font-black leading-none tracking-tight text-white/[0.07] lg:block"
-                  >
-                    {slide.watermark}
-                  </span>
-                )}
-                <p className="mb-4 inline-flex w-fit items-center gap-2 rounded-full border border-teal/40 bg-teal/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-teal">
-                  {slide.eyebrow}
-                </p>
-                <h1 className="max-w-3xl text-balance font-serif text-3xl font-black leading-tight sm:text-4xl lg:text-5xl">
-                  {slide.title}
-                  <span className="mt-3 block text-xl font-bold text-teal sm:text-2xl lg:text-3xl">
-                    {slide.subtitle}
-                  </span>
-                </h1>
-                <p className="mt-5 max-w-2xl text-pretty text-[15px] leading-relaxed text-navy-foreground/80 sm:text-lg">
-                  {slide.description}
-                </p>
-                <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
-                  {slide.actions.map((action, actionIndex) =>
-                    renderAction(action, actionIndex === 0),
+        {/* 고정 슬로건: 슬라이드와 관계없이 늘 맨 위에 둔다 */}
+        <div>
+          <p className="mb-4 inline-flex w-fit items-center gap-2 rounded-full border border-teal/40 bg-teal/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-teal">
+            SINCE 2026 · OTAKU CAMPUS
+          </p>
+          <h1 className="max-w-3xl text-balance font-serif text-3xl font-black leading-tight sm:text-4xl lg:text-5xl">
+            Veritas in Otaku
+            <span className="mt-3 block text-xl font-bold text-teal sm:text-2xl lg:text-3xl">
+              세상의 모든 덕질이 학문이 되는 곳
+            </span>
+          </h1>
+          <p className="mt-5 max-w-2xl text-pretty text-[15px] leading-relaxed text-navy-foreground/80 sm:text-lg">
+            애니 / 게임 / 보컬로이드 / 버츄얼 / 특촬 / 동방프로젝트 통합 캠퍼스
+          </p>
+          <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+            <a href="#about" className={actionClass(true)}>
+              대학소개 보기
+            </a>
+            <a
+              href={TIMETABLE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={actionClass(false)}
+            >
+              수강신청 바로가기
+            </a>
+          </div>
+        </div>
+
+        {/* 회전 무대: 학사 안내가 바뀌는 영역 */}
+        <div className="mt-10 border-t border-white/15 pt-8 sm:mt-12 sm:pt-10">
+          <div className="grid min-h-[220px] sm:min-h-[240px] lg:min-h-[260px]">
+            {slides.map((slide, i) => {
+              const active = i === index
+              return (
+                <div
+                  key={slide.id}
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-label={`${i + 1} / ${slides.length} · ${slide.title}`}
+                  aria-hidden={!active}
+                  inert={!active}
+                  className={cn(
+                    "relative col-start-1 row-start-1 flex flex-col justify-center transition-all duration-700 ease-out",
+                    active
+                      ? "translate-y-0 opacity-100"
+                      : "pointer-events-none translate-y-3 opacity-0",
                   )}
+                >
+                  {slide.watermark && (
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-0 top-1/2 hidden -translate-y-1/2 select-none font-serif text-[128px] font-black leading-none tracking-tight text-white/[0.07] lg:block"
+                    >
+                      {slide.watermark}
+                    </span>
+                  )}
+                  <p className="mb-4 inline-flex w-fit items-center gap-2 rounded-full border border-teal/40 bg-teal/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-teal">
+                    {slide.eyebrow}
+                  </p>
+                  <h2 className="max-w-3xl text-balance font-serif text-3xl font-black leading-tight sm:text-4xl lg:text-5xl">
+                    {slide.title}
+                    <span className="mt-3 block text-xl font-bold text-teal sm:text-2xl lg:text-3xl">
+                      {slide.subtitle}
+                    </span>
+                  </h2>
+                  <p className="mt-5 max-w-2xl text-pretty text-[15px] leading-relaxed text-navy-foreground/80 sm:text-lg">
+                    {slide.description}
+                  </p>
+                  <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+                    {slide.actions.map((action, actionIndex) =>
+                      renderAction(action, actionIndex === 0),
+                    )}
+                  </div>
                 </div>
-              </div>
-            )
-          })}
+              )
+            })}
+          </div>
         </div>
 
         {/* 하단 바: 공식 채널 + 슬라이드 컨트롤 */}
