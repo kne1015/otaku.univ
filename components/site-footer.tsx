@@ -190,8 +190,7 @@ export function SiteFooter() {
 
         <div className="mt-4 flex flex-col gap-1.5 text-[12px] leading-relaxed text-navy-foreground/55">
           <p>
-            대전광역시 유성구 오타쿠대학로 1 (본관) · 교내 문의는 부서별 내선
-            번호를 이용해 주세요.
+            오타쿠대학로 1 (본관) · 교내 문의는 부서별 내선 번호를 이용해 주세요.
           </p>
           <p>Copyright &copy; 2026 Otaku University. All rights reserved.</p>
         </div>
