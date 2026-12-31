@@ -29,7 +29,7 @@ const shortcuts: SearchEntry[] = [
     key: "shortcut-calendar",
     group: "바로가기",
     title: "학사일정",
-    meta: "2026-2학기 · 2027-1학기",
+    meta: "2027-1학기",
     haystack: "학사일정 달력 일정 개강 종강 수강신청",
     action: { type: "anchor", href: "#calendar" },
   },

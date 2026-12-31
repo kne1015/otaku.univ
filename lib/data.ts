@@ -399,45 +399,6 @@ export type SemesterCalendar = {
 
 export const semesterCalendars: SemesterCalendar[] = [
   {
-    id: "2026-2",
-    label: "2026학년도 2학기",
-    note: "2026. 8. ~ 12.",
-    months: [
-      {
-        month: "2026. 08",
-        events: [
-          { date: "08.14 – 08.18", label: "2학기 수강편람 공개 및 수강신청 장바구니" },
-          { date: "08.25 – 08.29", label: "2학기 정규 수강신청 기간" },
-        ],
-      },
-      {
-        month: "2026. 09",
-        events: [
-          { date: "09.01", label: "2026-2학기 개강 및 정규 강의 개시" },
-          { date: "09.01 – 09.07", label: "수강신청 정정 및 취소 기간" },
-          { date: "09.25", label: "추석" },
-        ],
-      },
-      {
-        month: "2026. 10",
-        events: [{ date: "10.20 – 10.26", label: "2학기 중간고사" }],
-      },
-      {
-        month: "2026. 11",
-        events: [{ date: "11.30 – 12.04", label: "동계 계절학기 수강신청 기간" }],
-      },
-      {
-        month: "2026. 12",
-        events: [
-          { date: "12.02 – 12.11", label: "2학기 강의평가 실시" },
-          { date: "12.15 – 12.21", label: "기말 학술제 및 동계 종강" },
-          { date: "12.21 – 01.08", label: "2027-1학기 재입학 신청" },
-          { date: "12.28 – 01.08", label: "2학기 성적 조회 및 이의신청" },
-        ],
-      },
-    ],
-  },
-  {
     id: "2027-1",
     label: "2027학년도 1학기",
     note: "2027. 1. ~ 6.",

@@ -31,7 +31,7 @@ export function AcademicCalendar() {
         <div
           role="tablist"
           aria-label="학기 선택"
-          className="mt-4 grid grid-cols-2 border border-white/15"
+          className={cn("mt-4 grid border border-white/15", semesterCalendars.length > 1 ? "grid-cols-2" : "grid-cols-1")}
         >
           {semesterCalendars.map((item) => {
             const selected = item.id === activeId

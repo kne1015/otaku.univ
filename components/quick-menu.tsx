@@ -27,7 +27,7 @@ const items: QuickMenuItem[] = [
   },
   {
     label: "학사일정",
-    description: "2026-2 · 2027-1",
+    description: "2027-1학기",
     href: "#calendar",
     icon: CalendarDays,
   },
