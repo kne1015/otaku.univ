@@ -7,7 +7,7 @@ const stats = [
 
 export function AboutIntro() {
   return (
-    <section id="about" className="border-b border-border bg-card py-16 sm:py-20">
+    <section id="about" className="scroll-mt-24 border-b border-border bg-card py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <div>

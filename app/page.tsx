@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/navbar"
 import { Hero } from "@/components/hero"
+import { QuickMenu } from "@/components/quick-menu"
 import { AboutIntro } from "@/components/about-intro"
 import { NoticeBoard } from "@/components/notice-board"
 import { CollegesGrid } from "@/components/colleges-grid"
@@ -13,6 +14,7 @@ export default function Page() {
       <Navbar />
       <main>
         <Hero />
+        <QuickMenu />
         <AboutIntro />
         <NoticeBoard />
         <CollegesGrid />

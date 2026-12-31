@@ -1,110 +1,209 @@
+"use client"
+
+import { useState } from "react"
+import { ExternalLink } from "lucide-react"
 import { InstagramIcon } from "@/components/instagram-icon"
-import { UniversityCrest } from "@/components/university-crest"
+import { PolicyModal } from "@/components/policy-modal"
 import { TwitterIcon } from "@/components/twitter-icon"
+import { UniversityCrest } from "@/components/university-crest"
+import { departments, legalDocuments, type LegalDocument } from "@/lib/data"
+
+const TIMETABLE_URL = "https://otaku-timetable.vercel.app/"
+
+const siteMap: {
+  heading: string
+  links: { label: string; href: string; external?: boolean }[]
+}[] = [
+  {
+    heading: "대학 안내",
+    links: [
+      { label: "대학소개", href: "#about" },
+      { label: "단과대학·학과", href: "#colleges" },
+      { label: "교수진", href: "#faculty" },
+      { label: "개설강좌", href: "#courses" },
+    ],
+  },
+  {
+    heading: "학사 안내",
+    links: [
+      { label: "학사공지", href: "#notices" },
+      { label: "학사일정", href: "#calendar" },
+      { label: "수강신청", href: TIMETABLE_URL, external: true },
+      { label: "부서별 안내", href: "#departments" },
+    ],
+  },
+]
 
 export function SiteFooter() {
+  const [openDoc, setOpenDoc] = useState<LegalDocument | null>(null)
+
   return (
-    <footer className="bg-navy text-navy-foreground">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-3">
-          {/* Brand */}
-          <div>
-            <div className="flex items-center gap-3">
-              <UniversityCrest className="h-10 w-10" />
-              <div className="leading-tight">
-                <p className="font-serif text-base font-bold">오타쿠대학교</p>
-                <p className="text-[10px] font-medium tracking-[0.18em] text-teal">
-                  OTAKU UNIVERSITY
-                </p>
+    <footer id="sitemap" className="scroll-mt-24 bg-navy text-navy-foreground">
+      {/* 사이트맵 */}
+      <div className="border-b border-white/10">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr]">
+            {/* Brand */}
+            <div>
+              <div className="flex items-center gap-3">
+                <UniversityCrest className="h-10 w-10" />
+                <div className="leading-tight">
+                  <p className="font-serif text-base font-bold">오타쿠대학교</p>
+                  <p className="text-[10px] font-medium tracking-[0.18em] text-teal">
+                    OTAKU UNIVERSITY
+                  </p>
+                </div>
               </div>
+              <p className="mt-4 text-[13px] leading-relaxed text-navy-foreground/65">
+                Veritas in Otaku
+                <br />
+                세상의 모든 덕질이 학문이 되는 곳
+              </p>
+              <p className="mt-4 text-[13px] text-navy-foreground/70">
+                총장: 라보멤 (Labmem)
+              </p>
+              <p className="text-[13px] text-navy-foreground/70">
+                미래 가젯 연구소 · Future Gadget Lab
+              </p>
             </div>
-            <p className="mt-4 text-sm text-navy-foreground/70">
-              총장: 라보멤 (Labmem)
-            </p>
-            <p className="text-sm text-navy-foreground/70">
-              미래 가젯 연구소 · Future Gadget Lab
-            </p>
-          </div>
 
-          {/* Channels */}
-          <div>
-            <h3 className="mb-4 text-sm font-bold tracking-wide text-navy-foreground/60">
-              공식 채널
-            </h3>
-            <ul className="flex flex-col gap-3">
-              <li>
-                <a
-                  href="https://instagram.com/otaku.univ"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm text-navy-foreground/85 transition-colors hover:text-teal"
-                >
-                  <InstagramIcon className="h-4 w-4" />
-                  @otaku.univ
-                </a>
-             </li>
-             <li>
-               <a
-                  href="https://x.com/otakuuniv"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm text-navy-foreground/85 transition-colors hover:text-teal"
-      >
-        <TwitterIcon className="h-4 w-4" />
-        @otakuuniv
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://instagram.com/oshmkufa.2010"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm text-navy-foreground/85 transition-colors hover:text-teal"
-                >
-                  <InstagramIcon className="h-4 w-4" />
-                  @oshmkufa.2010
-                </a>
-              </li>
-            </ul>
-          </div>
+            {/* 사이트맵 열 */}
+            {siteMap.map((column) => (
+              <div key={column.heading}>
+                <h3 className="mb-4 text-[13px] font-bold tracking-wide text-navy-foreground/85">
+                  {column.heading}
+                </h3>
+                <ul className="flex flex-col gap-3">
+                  {column.links.map((link) => (
+                    <li key={link.label}>
+                      <a
+                        href={link.href}
+                        {...(link.external
+                          ? { target: "_blank", rel: "noopener noreferrer" }
+                          : {})}
+                        className="inline-flex items-center gap-1 text-[13px] text-navy-foreground/80 transition-colors hover:text-teal"
+                      >
+                        {link.label}
+                        {link.external && (
+                          <ExternalLink
+                            aria-hidden="true"
+                            className="h-3 w-3"
+                          />
+                        )}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
 
-          {/* Quick links */}
-          <div>
-            <h3 className="mb-4 text-sm font-bold tracking-wide text-navy-foreground/60">
-              바로가기
-            </h3>
-            <ul className="flex flex-col gap-3 text-sm text-navy-foreground/85">
-              <li>
-                <a href="#about" className="transition-colors hover:text-teal">
-                  대학소개
-                </a>
-              </li>
-              <li>
-                <a href="#colleges" className="transition-colors hover:text-teal">
-                  단과대학 &amp; 학과
-                </a>
-              </li>
-              <li>
-                <a href="#faculty" className="transition-colors hover:text-teal">
-                  교수진
-                </a>
-              </li>
-              <li>
-                <a href="#courses" className="transition-colors hover:text-teal">
-                  강의/수강신청
-                </a>
-              </li>
-            </ul>
+            {/* 공식 채널 */}
+            <div>
+              <h3 className="mb-4 text-[13px] font-bold tracking-wide text-navy-foreground/85">
+                공식 채널
+              </h3>
+              <ul className="flex flex-col gap-3">
+                <li>
+                  <a
+                    href="https://instagram.com/otaku.univ"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-[13px] text-navy-foreground/80 transition-colors hover:text-teal"
+                  >
+                    <InstagramIcon className="h-4 w-4" />
+                    @otaku.univ
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://x.com/otakuuniv"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-[13px] text-navy-foreground/80 transition-colors hover:text-teal"
+                  >
+                    <TwitterIcon className="h-4 w-4" />
+                    @otakuuniv
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://instagram.com/oshmkufa.2010"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-[13px] text-navy-foreground/80 transition-colors hover:text-teal"
+                  >
+                    <InstagramIcon className="h-4 w-4" />
+                    @oshmkufa.2010
+                  </a>
+                </li>
+              </ul>
+            </div>
           </div>
-        </div>
-
-        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-navy-foreground/55 sm:flex-row sm:items-center sm:justify-between">
-          <p>Copyright &copy; 2026 Otaku University. All rights reserved.</p>
-          <p className="rounded-full bg-white/5 px-3 py-1.5 text-navy-foreground/70">
-            본 사이트는 가상의 서브컬처 학술 캠퍼스 프로젝트입니다.
-          </p>
         </div>
       </div>
+
+      {/* 부서별 안내 */}
+      <div id="departments" className="scroll-mt-24 border-b border-white/10">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+          <h3 className="text-[13px] font-bold text-navy-foreground/85">
+            부서별 안내
+          </h3>
+          <ul className="mt-4 grid gap-x-8 gap-y-3.5 sm:grid-cols-2 lg:grid-cols-3">
+            {departments.map((department) => (
+              <li
+                key={department.name}
+                className="flex flex-col gap-0.5 border-l border-white/10 pl-3"
+              >
+                <span className="text-[13px] font-semibold text-navy-foreground/90">
+                  {department.name}
+                  <span className="ml-2 text-[11px] font-normal text-navy-foreground/55">
+                    {department.office}
+                  </span>
+                </span>
+                <span className="text-[12px] text-navy-foreground/60">
+                  {department.teams} · 내선 {department.ext}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      {/* 약관 및 저작권 */}
+      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+        <div className="flex flex-wrap items-center divide-x divide-white/15 text-[12px]">
+          {legalDocuments.map((doc) => (
+            <button
+              key={doc.id}
+              type="button"
+              onClick={() => setOpenDoc(doc)}
+              className={
+                doc.id === "privacy"
+                  ? "px-3 pl-0 font-bold text-navy-foreground transition-colors hover:text-teal"
+                  : "px-3 text-navy-foreground/70 transition-colors hover:text-teal"
+              }
+            >
+              {doc.title}
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-4 flex flex-col gap-1.5 text-[12px] leading-relaxed text-navy-foreground/55">
+          <p>
+            대전광역시 유성구 오타쿠대학로 1 (본관) · 교내 문의는 부서별 내선
+            번호를 이용해 주세요.
+          </p>
+          <p>Copyright &copy; 2026 Otaku University. All rights reserved.</p>
+        </div>
+
+        <p className="mt-4 inline-block bg-white/5 px-3 py-1.5 text-[11px] text-navy-foreground/70">
+          본 사이트는 가상의 서브컬처 학술 캠퍼스 프로젝트입니다.
+        </p>
+      </div>
+
+      {openDoc && (
+        <PolicyModal doc={openDoc} onClose={() => setOpenDoc(null)} />
+      )}
     </footer>
   )
 }
