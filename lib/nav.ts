@@ -43,7 +43,6 @@ export type MegaMenu = {
 
 const anchor = (href: string): NavAction => ({ type: "anchor", href })
 const link = (href: string): NavAction => ({ type: "link", href })
-const notice = (id: string): NavAction => ({ type: "notice", id })
 const filter = (category: NoticeCategory): NavAction => ({
   type: "filter-notice",
   category,
@@ -134,16 +133,13 @@ export const megaMenus: MegaMenu[] = [
     eyebrow: "ADMISSIONS & ACADEMICS",
     heading: "입학·학사 안내,\n한곳에서.",
     description:
-      "2027학년도 입학 전형과 학사 일정, 수강신청·장학 안내를 확인하세요.",
+      "입학 전형과 학사 일정, 수강신청·장학 안내를 확인하세요.",
     entry: { label: "학사공지 보기", action: anchor("#notices") },
     columns: [
       {
         heading: "입학",
         links: [
           { label: "입학 공지", meta: "입학 분류 공지 모아보기", action: filter("입학") },
-          { label: "2027학년도 정시모집 원서접수", meta: "2027. 1. 4. ~ 1. 7.", action: notice("2027-jeongsi-application") },
-          { label: "2027학년도 수시 합격자 발표", meta: "입학관리본부", action: notice("2027-susi-first-round") },
-          { label: "2027학년도 1학기 재입학 신청", meta: "~ 2027. 1. 8.", action: notice("2027-1-readmission") },
         ],
       },
       {
@@ -152,16 +148,13 @@ export const megaMenus: MegaMenu[] = [
           { label: "학사공지", meta: "공지사항 게시판", action: anchor("#notices") },
           { label: "학사일정", meta: "2027학년도 1학기", action: anchor("#calendar") },
           { label: "수강신청(학사정보시스템)", meta: "새 창 열림", action: link(TIMETABLE_URL) },
-          { label: "개설강좌(수강편람)", meta: "주요 개설 강좌", action: anchor("#courses") },
-          { label: "2027-1학기 수강신청 안내", meta: "최대 21학점", action: notice("2027-1-course-registration") },
+          { label: "개설강좌(수강편람)", meta: "학사정보시스템 · 수강신청", action: anchor("#courses") },
         ],
       },
       {
         heading: "장학",
         links: [
           { label: "장학 공지", meta: "장학 분류 공지 모아보기", action: filter("장학") },
-          { label: "2027-1학기 교내장학금 신청", meta: "2027. 1. 11. ~ 1. 22.", action: notice("2027-1-scholarship-application") },
-          { label: "2027-1학기 국가장학금 1차 신청", meta: "~ 2026. 12. 31.", action: notice("2027-1-national-scholarship-1st") },
         ],
       },
     ],
@@ -180,9 +173,8 @@ export const megaMenus: MegaMenu[] = [
         links: [
           { label: "학사일정", meta: "2027학년도 1학기", action: anchor("#calendar") },
           { label: "학사공지", meta: "공지사항 게시판", action: anchor("#notices") },
+          { label: "캠퍼스 안내", meta: "캠퍼스맵 · 타쿠미", action: anchor("#campus") },
           { label: "부서별 안내", meta: "교내 부서 연락처", action: anchor("#departments") },
-          { label: "중앙도서관 운영시간", meta: "동계 방학 중", action: notice("winter-library-hours") },
-          { label: "본관 정전 및 시설 점검", meta: "2027. 1. 7.", action: notice("winter-main-building-power-check") },
         ],
       },
       {
@@ -220,16 +212,14 @@ export const megaMenus: MegaMenu[] = [
         links: [
           { label: "학사공지", meta: "공지사항 게시판", action: anchor("#notices") },
           { label: "오타쿠대학교 소식", meta: "CAMPUS NEWS", action: anchor("#news") },
-          { label: "2026-2 학술제 우수 발표팀", meta: "총장상 · 학장상", action: notice("2026-2-academic-festival-awards") },
         ],
       },
       {
-        heading: "참여·모집",
+        heading: "분류별 공지",
         links: [
-          { label: "글로벌 서브컬쳐 교환학생 모집", meta: "2027-2학기 파견", action: notice("global-exchange-program") },
-          { label: "2027학년도 전임교원 공개 초빙(2차)", meta: "~ 2027. 1. 15.", action: notice("2027-faculty-recruitment-2") },
-          { label: "2026학년도 신규 교원 공개 초빙", meta: "교무처", action: notice("2026-faculty-recruitment") },
-          { label: "개설강좌(수강편람)", meta: "주요 개설 강좌", action: anchor("#courses") },
+          { label: "교무 공지", meta: "교무 분류 공지 모아보기", action: filter("교무") },
+          { label: "국제 공지", meta: "국제 분류 공지 모아보기", action: filter("국제") },
+          { label: "일반 공지", meta: "일반 분류 공지 모아보기", action: filter("일반") },
         ],
       },
       {
