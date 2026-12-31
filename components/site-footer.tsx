@@ -42,7 +42,6 @@ const siteMap: {
       { label: "교수진", href: "#faculty" },
       { label: "개설강좌", href: "#courses" },
       { label: "오타쿠대학교 소식", href: "#news" },
-      { label: "PEOPLE & STUDENTS", href: "#people" },
     ],
   },
   {

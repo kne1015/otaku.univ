@@ -6,7 +6,6 @@ import { NoticeBoard } from "@/components/notice-board"
 import { CampusNews } from "@/components/campus-news"
 import { CollegesGrid } from "@/components/colleges-grid"
 import { FeaturedFaculty } from "@/components/featured-faculty"
-import { CampusPeople } from "@/components/campus-people"
 import { CourseCatalog } from "@/components/course-catalog"
 import { SiteFooter } from "@/components/site-footer"
 import { PopupZone } from "@/components/popup-zone"
@@ -23,7 +22,6 @@ export default function Page() {
         <CampusNews />
         <CollegesGrid />
         <FeaturedFaculty />
-        <CampusPeople />
         <CourseCatalog />
       </main>
       <SiteFooter />

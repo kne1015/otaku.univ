@@ -189,7 +189,6 @@ export const megaMenus: MegaMenu[] = [
         heading: "커뮤니티",
         links: [
           { label: "오타쿠대학교 소식", meta: "CAMPUS NEWS", action: anchor("#news") },
-          { label: "PEOPLE & STUDENTS", meta: "오타쿠대학교를 빛낸 사람들", action: anchor("#people") },
           { label: "공식 인스타그램", meta: "@otaku.univ", action: link(INSTAGRAM_URL) },
           { label: "공식 유튜브", meta: "@오타쿠대학교", action: link(YOUTUBE_URL) },
           { label: "공식 X", meta: "@otakuuniv", action: link(X_URL) },
@@ -221,7 +220,6 @@ export const megaMenus: MegaMenu[] = [
         links: [
           { label: "학사공지", meta: "공지사항 게시판", action: anchor("#notices") },
           { label: "오타쿠대학교 소식", meta: "CAMPUS NEWS", action: anchor("#news") },
-          { label: "PEOPLE & STUDENTS", meta: "PEOPLE", action: anchor("#people") },
           { label: "2026-2 학술제 우수 발표팀", meta: "총장상 · 학장상", action: notice("2026-2-academic-festival-awards") },
         ],
       },
