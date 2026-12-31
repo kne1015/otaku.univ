@@ -12,37 +12,63 @@ export function UniversityCrest({ className }: { className?: string }) {
     >
       {/* shield */}
       <path
-        d="M32 3 L57 11 V32 C57 47 46 56 32 61 C18 56 7 47 7 32 V11 Z"
+        d="M32 4 L57 12 V31 C57 46.5 46.5 55.5 32 60 C17.5 55.5 7 46.5 7 31 V12 Z"
         fill="currentColor"
         className="text-navy"
       />
       <path
-        d="M32 8 L52 14.5 V32 C52 44 43 51.5 32 56 C21 51.5 12 44 12 32 V14.5 Z"
+        d="M32 8.5 L52.5 15.2 V31 C52.5 43.2 43.5 51 32 55 C20.5 51 11.5 43.2 11.5 31 V15.2 Z"
         fill="none"
         stroke="currentColor"
         strokeWidth="1.6"
+        strokeLinejoin="round"
         className="text-teal"
       />
-      {/* monogram O + U */}
-      <circle
-        cx="27"
-        cy="29"
-        r="9"
+      {/* balanced monogram O + U */}
+      <ellipse
+        cx="24"
+        cy="28.5"
+        rx="5.4"
+        ry="7.2"
         fill="none"
         stroke="currentColor"
-        strokeWidth="3"
+        strokeWidth="2.8"
         className="text-teal"
       />
       <path
-        d="M34 22 V31 C34 36 37.5 39 42 39 C46.5 39 50 36 50 31 V22"
+        d="M34.6 21.3 V30.3 A5.4 5.4 0 0 0 45.4 30.3 V21.3"
         fill="none"
         stroke="currentColor"
-        strokeWidth="3"
+        strokeWidth="2.8"
         strokeLinecap="round"
         className="text-navy-foreground"
       />
-      {/* laurel dots */}
-      <circle cx="32" cy="50" r="2" fill="currentColor" className="text-teal" />
+      {/* bottom ornament */}
+      <line
+        x1="26.5"
+        y1="45.8"
+        x2="29.2"
+        y2="45.8"
+        stroke="currentColor"
+        strokeWidth="1"
+        strokeLinecap="round"
+        className="text-teal"
+      />
+      <polygon
+        points="32,44.2 33.6,45.8 32,47.4 30.4,45.8"
+        fill="currentColor"
+        className="text-teal"
+      />
+      <line
+        x1="34.8"
+        y1="45.8"
+        x2="37.5"
+        y2="45.8"
+        stroke="currentColor"
+        strokeWidth="1"
+        strokeLinecap="round"
+        className="text-teal"
+      />
     </svg>
   )
 }
