@@ -1,5 +1,5 @@
 import { notices, colleges, semesterCalendars, totalColleges, totalMajors } from "./data"
-import { megaMenus, type NavAction } from "./nav"
+import { LOUNGE_URL, megaMenus, type NavAction } from "./nav"
 
 export type SearchGroup =
   | "메뉴"
@@ -52,6 +52,14 @@ const shortcuts: SearchEntry[] = [
     meta: `${totalColleges}개 단과대학 ${totalMajors}개 학과`,
     haystack: "단과대학 학과 전공 모집단위",
     action: { type: "anchor", href: "#colleges" },
+  },
+  {
+    key: "shortcut-lounge",
+    group: "바로가기",
+    title: "오타쿠대학교 라운지",
+    meta: "학생 커뮤니티 · 네이버 카페",
+    haystack: "라운지 커뮤니티 네이버카페 카페 에타 에브리타임 자유게시판 소통",
+    action: { type: "link", href: LOUNGE_URL },
   },
   {
     key: "shortcut-courses",

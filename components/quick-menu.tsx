@@ -6,13 +6,13 @@ import {
   ClipboardList,
   GraduationCap,
   Landmark,
-  Users,
+  MessagesSquare,
   Zap,
   type LucideIcon,
 } from "lucide-react"
 import { NavActionElement } from "@/components/nav-action-element"
 import { totalMajors } from "@/lib/data"
-import { TIMETABLE_URL, type NavAction } from "@/lib/nav"
+import { LOUNGE_URL, TIMETABLE_URL, type NavAction } from "@/lib/nav"
 
 type QuickMenuItem = {
   label: string
@@ -55,10 +55,11 @@ const items: QuickMenuItem[] = [
     icon: BookOpen,
   },
   {
-    label: "교수진",
-    description: "라보멤 교수",
-    href: "#faculty",
-    icon: Users,
+    label: "라운지",
+    description: "학생 커뮤니티 · 네이버 카페",
+    href: LOUNGE_URL,
+    external: true,
+    icon: MessagesSquare,
   },
 ]
 

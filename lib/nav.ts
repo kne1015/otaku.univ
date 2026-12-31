@@ -1,6 +1,7 @@
 import { colleges, totalColleges, totalMajors, type NoticeCategory } from "./data"
 
 export const TIMETABLE_URL = "https://otaku-timetable.vercel.app/"
+export const LOUNGE_URL = "https://m.cafe.naver.com/otakuuniv.cafe"
 export const INSTAGRAM_URL = "https://instagram.com/otaku.univ"
 export const YOUTUBE_URL = "https://youtube.com/@오타쿠대학교"
 export const X_URL = "https://x.com/otakuuniv"
@@ -180,11 +181,11 @@ export const megaMenus: MegaMenu[] = [
       {
         heading: "커뮤니티",
         links: [
+          { label: "오타쿠대학교 라운지", meta: "학생 커뮤니티 · 네이버 카페", action: link(LOUNGE_URL) },
           { label: "오타쿠대학교 소식", meta: "CAMPUS NEWS", action: anchor("#news") },
           { label: "공식 인스타그램", meta: "@otaku.univ", action: link(INSTAGRAM_URL) },
           { label: "공식 유튜브", meta: "@오타쿠대학교", action: link(YOUTUBE_URL) },
           { label: "공식 X", meta: "@otakuuniv", action: link(X_URL) },
-          { label: "사이트맵", meta: "전체 메뉴", action: anchor("#sitemap") },
         ],
       },
       {
@@ -225,6 +226,7 @@ export const megaMenus: MegaMenu[] = [
       {
         heading: "커뮤니티",
         links: [
+          { label: "오타쿠대학교 라운지", meta: "학생 커뮤니티 · 네이버 카페", action: link(LOUNGE_URL) },
           { label: "공식 인스타그램", meta: "@otaku.univ", action: link(INSTAGRAM_URL) },
           { label: "공식 유튜브", meta: "@오타쿠대학교", action: link(YOUTUBE_URL) },
           { label: "공식 X", meta: "@otakuuniv", action: link(X_URL) },
@@ -238,6 +240,7 @@ export const megaMenus: MegaMenu[] = [
 /** 상단 유틸바 "자주 찾는 사이트" 드롭다운과 모바일 메뉴에서 쓴다. */
 export const quickSites: NavLink[] = [
   { label: "학사정보시스템", meta: "수강신청 · 성적조회", action: link(TIMETABLE_URL) },
+  { label: "오타쿠대학교 라운지", meta: "학생 커뮤니티 · 네이버 카페", action: link(LOUNGE_URL) },
   { label: "학사일정", meta: "2027학년도 1학기", action: anchor("#calendar") },
   { label: "학사공지", meta: "공지사항 게시판", action: anchor("#notices") },
   { label: "개설강좌", meta: "학사정보시스템 · 수강신청", action: anchor("#courses") },

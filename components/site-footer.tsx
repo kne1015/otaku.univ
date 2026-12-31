@@ -8,9 +8,8 @@ import { PolicyModal } from "@/components/policy-modal"
 import { TwitterIcon } from "@/components/twitter-icon"
 import { UniversityCrest } from "@/components/university-crest"
 import { departments, legalDocuments, type LegalDocument } from "@/lib/data"
+import { LOUNGE_URL, TIMETABLE_URL } from "@/lib/nav"
 import { openPopupZone } from "@/lib/nav-actions"
-
-const TIMETABLE_URL = "https://otaku-timetable.vercel.app/"
 
 const relatedSites: {
   group: string
@@ -18,7 +17,10 @@ const relatedSites: {
 }[] = [
   {
     group: "교내 시스템",
-    items: [{ label: "학사정보시스템 (수강신청)", href: TIMETABLE_URL }],
+    items: [
+      { label: "학사정보시스템 (수강신청)", href: TIMETABLE_URL },
+      { label: "오타쿠대학교 라운지 (네이버 카페)", href: LOUNGE_URL },
+    ],
   },
   {
     group: "공식 채널",
