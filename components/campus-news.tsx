@@ -22,19 +22,19 @@ const featuredIds = [
 const categoryVisual: Record<string, { icon: LucideIcon; accent: string }> = {
   학사: {
     icon: GraduationCap,
-    accent: "bg-gradient-to-br from-[#0b192c] via-[#0c3d63] to-[#008dda]",
+    accent: "bg-navy",
   },
   입학: {
     icon: DoorOpen,
-    accent: "bg-gradient-to-br from-[#071e36] via-[#123a5e] to-[#0e6b8c]",
+    accent: "bg-[#123354]",
   },
   장학: {
     icon: Award,
-    accent: "bg-gradient-to-br from-[#0a2a45] via-[#0d3350] to-[#1a7fa8]",
+    accent: "bg-[#0c4a6e]",
   },
   일반: {
     icon: Newspaper,
-    accent: "bg-gradient-to-br from-[#0b192c] via-[#0e3350] to-[#0b5f85]",
+    accent: "bg-[#1e3a5f]",
   },
 }
 
@@ -71,7 +71,7 @@ export function CampusNews() {
             return (
               <article
                 key={notice.id}
-                className="group flex border border-border bg-card transition-all hover:-translate-y-1 hover:border-teal/40 hover:shadow-xl hover:shadow-navy/5"
+                className="group flex border border-border bg-card transition-colors hover:border-teal"
               >
                 <button
                   type="button"
@@ -79,7 +79,7 @@ export function CampusNews() {
                   className="flex h-full w-full flex-col text-left"
                 >
                   <div className={cn("relative h-36 overflow-hidden px-4 pt-4 text-white", visual.accent)}>
-                    <span className="inline-flex items-center gap-1 border border-white/25 bg-white/10 px-2 py-0.5 text-[10px] font-bold tracking-wide text-white backdrop-blur">
+                    <span className="inline-flex items-center gap-1 border border-white/25 bg-white/10 px-2 py-0.5 text-[10px] font-bold tracking-wide text-white">
                       {notice.category}
                     </span>
                     <Icon

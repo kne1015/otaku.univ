@@ -25,13 +25,6 @@ export function FeaturedFaculty() {
               alt="라보멤 교수 초상"
               className="h-64 w-full object-cover object-top md:h-full"
             />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-navy/70 to-transparent md:bg-gradient-to-r"
-            />
-            <span className="absolute left-4 top-4 border border-white/30 bg-navy/70 px-2.5 py-1 font-mono text-[11px] tracking-wider text-white backdrop-blur">
-              NO. 01
-            </span>
           </div>
 
           {/* Details */}

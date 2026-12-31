@@ -93,10 +93,6 @@ export function CollegesGrid() {
                 id={`college-${i}`}
                 className="group relative flex scroll-mt-28 flex-col bg-card p-6 transition-colors hover:bg-secondary/60"
               >
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-0.5 scale-x-0 bg-teal transition-transform duration-300 group-hover:scale-x-100"
-                />
                 <div className="mb-4 flex items-center justify-between">
                   <span className="inline-flex h-10 w-10 items-center justify-center border border-navy/10 bg-accent text-teal transition-colors group-hover:border-teal group-hover:bg-teal group-hover:text-teal-foreground">
                     <Icon className="h-5 w-5" />

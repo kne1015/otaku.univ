@@ -1,7 +1,9 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { MapPin, Maximize2, X } from "lucide-react"
+import { ExternalLink, MapPin, Maximize2, X } from "lucide-react"
+
+const TAKUMI_CHZZK_URL = "https://chzzk.naver.com/0fef560cee186c77f7e86ef61ea9e86"
 
 const facilityGroups = [
   {
@@ -74,7 +76,7 @@ export function CampusMap() {
 
           {/* 마스코트 타쿠미 + 시설 안내 */}
           <div className="flex flex-col gap-5 lg:col-span-5">
-            <div className="border border-sky-200 bg-gradient-to-br from-sky-50/80 via-white to-pink-50/60 p-5 sm:p-6">
+            <div className="border border-sky-200 bg-sky-50/60 p-5 sm:p-6">
               <div className="flex items-end gap-4">
                 <img
                   src="/images/mascot-takumi.png"
@@ -88,9 +90,15 @@ export function CampusMap() {
                   <h3 className="mt-1 font-serif text-xl font-bold text-navy">
                     타쿠미
                   </h3>
-                  <p className="mt-2 text-[13px] leading-relaxed text-navy/80">
-                    &ldquo;오타쿠대학교에 오신 걸 환영해요! 캠퍼스맵은 왼쪽에서 크게 보실 수 있어요.&rdquo;
-                  </p>
+                  <a
+                    href={TAKUMI_CHZZK_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 inline-flex items-center gap-1.5 bg-navy px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-teal"
+                  >
+                    치지직 채널 바로가기
+                    <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
+                  </a>
                 </div>
               </div>
               <p className="mt-3.5 border-t border-sky-200/80 pt-3 text-xs leading-relaxed text-muted-foreground">

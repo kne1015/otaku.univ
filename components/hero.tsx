@@ -38,7 +38,7 @@ const slides: HeroSlide[] = [
       { label: "수강신청 안내 보기", kind: "notice", target: "2027-1-course-registration" },
       { label: "학사정보시스템 바로가기", kind: "link", target: TIMETABLE_URL },
     ],
-    overlay: "bg-gradient-to-br from-[#06284a]/95 via-[#0b192c]/90 to-[#008dda]/55",
+    overlay: "bg-navy/80",
   },
   {
     id: "jeongsi",
@@ -51,7 +51,7 @@ const slides: HeroSlide[] = [
       { label: "정시모집 안내 보기", kind: "notice", target: "2027-jeongsi-application" },
       { label: "학사일정 보기", kind: "anchor", target: "#calendar" },
     ],
-    overlay: "bg-gradient-to-tr from-[#071e36]/95 via-[#0b192c]/88 to-[#0b527a]/60",
+    overlay: "bg-navy/80",
   },
   {
     id: "scholarship",
@@ -64,7 +64,7 @@ const slides: HeroSlide[] = [
       { label: "장학금 안내 보기", kind: "notice", target: "2027-1-scholarship-application" },
       { label: "학사공지 보기", kind: "anchor", target: "#notices" },
     ],
-    overlay: "bg-gradient-to-br from-[#0a2a45]/95 via-[#0b192c]/90 to-[#0e6b8c]/60",
+    overlay: "bg-navy/80",
   },
 ]
 
@@ -102,7 +102,7 @@ export function Hero() {
       "inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-bold transition-colors",
       primary
         ? "bg-teal text-teal-foreground shadow-lg shadow-teal/20 hover:brightness-110"
-        : "border border-navy-foreground/30 bg-navy-foreground/5 text-navy-foreground backdrop-blur hover:bg-navy-foreground/10",
+        : "border border-navy-foreground/30 bg-navy-foreground/5 text-navy-foreground hover:bg-navy-foreground/15",
     )
 
   const renderAction = (action: HeroAction, primary: boolean) => {
@@ -257,7 +257,7 @@ export function Hero() {
               href={INSTAGRAM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 border border-navy-foreground/30 bg-navy-foreground/5 px-5 py-2.5 text-[13px] font-bold text-navy-foreground backdrop-blur transition-colors hover:bg-navy-foreground/10 sm:px-6"
+              className="inline-flex items-center justify-center gap-2 border border-navy-foreground/30 bg-navy-foreground/5 px-5 py-2.5 text-[13px] font-bold text-navy-foreground transition-colors hover:bg-navy-foreground/15 sm:px-6"
             >
               <InstagramIcon className="h-4 w-4" />
               <span className="sm:hidden">인스타그램</span>
@@ -267,7 +267,7 @@ export function Hero() {
               href={X_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 border border-navy-foreground/30 bg-navy-foreground/5 px-5 py-2.5 text-[13px] font-bold text-navy-foreground backdrop-blur transition-colors hover:bg-navy-foreground/10 sm:px-6"
+              className="inline-flex items-center justify-center gap-2 border border-navy-foreground/30 bg-navy-foreground/5 px-5 py-2.5 text-[13px] font-bold text-navy-foreground transition-colors hover:bg-navy-foreground/15 sm:px-6"
             >
               <TwitterIcon className="h-4 w-4" />
               <span className="sm:hidden">X</span>
@@ -277,7 +277,7 @@ export function Hero() {
               href={YOUTUBE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 border border-navy-foreground/30 bg-navy-foreground/5 px-5 py-2.5 text-[13px] font-bold text-navy-foreground backdrop-blur transition-colors hover:bg-navy-foreground/10 sm:px-6"
+              className="inline-flex items-center justify-center gap-2 border border-navy-foreground/30 bg-navy-foreground/5 px-5 py-2.5 text-[13px] font-bold text-navy-foreground transition-colors hover:bg-navy-foreground/15 sm:px-6"
             >
               <YoutubeIcon className="h-4 w-4" />
               <span className="sm:hidden">유튜브</span>
