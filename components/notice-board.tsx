@@ -19,7 +19,7 @@ const CATEGORIES: CategoryFilter[] = [
   "일반",
 ]
 
-const PAGE_SIZE = 10
+const PAGE_SIZE = 4
 
 export function NoticeBoard() {
   const [category, setCategory] = useState<CategoryFilter>("전체")
