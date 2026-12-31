@@ -5,15 +5,10 @@ export function CourseCatalog() {
   return (
     <section id="courses" className="scroll-mt-28 border-b border-border bg-background py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-10 flex flex-col items-start justify-between gap-4 border-b-2 border-navy pb-5 sm:flex-row sm:items-end">
-          <div>
-            <p className="text-xs font-semibold tracking-widest text-teal">
-              COURSE CATALOG
-            </p>
-            <h2 className="mt-2 font-serif text-2xl font-bold text-foreground sm:text-3xl">
-              주요 개설 강좌
-            </h2>
-          </div>
+        <div className="mb-8 border-b-2 border-navy pb-4">
+          <h2 className="font-serif text-2xl font-bold text-foreground sm:text-3xl">
+            주요 개설 강좌
+          </h2>
         </div>
 
         <div className="flex flex-col items-start gap-6 border border-border bg-card p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">

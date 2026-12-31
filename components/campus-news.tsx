@@ -51,16 +51,10 @@ export function CampusNews() {
   return (
     <section id="news" className="scroll-mt-28 border-b border-border bg-card py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <p className="text-xs font-semibold tracking-widest text-teal">CAMPUS NEWS</p>
-            <h2 className="mt-2 font-serif text-2xl font-bold text-foreground sm:text-3xl">
-              오타쿠대학교 소식
-            </h2>
-            <p className="mt-3 text-sm text-muted-foreground">
-              학사공지와 입학·장학 소식을 카드로 빠르게 확인하세요.
-            </p>
-          </div>
+        <div className="mb-8 flex flex-col items-start justify-between gap-3 border-b-2 border-navy pb-4 sm:flex-row sm:items-end">
+          <h2 className="font-serif text-2xl font-bold text-foreground sm:text-3xl">
+            오타쿠대학교 소식
+          </h2>
           <a
             href="#notices"
             className="inline-flex items-center gap-1 text-[13px] font-semibold text-navy transition-colors hover:text-teal"

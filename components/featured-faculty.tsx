@@ -11,21 +11,10 @@ export function FeaturedFaculty() {
   return (
     <section id="faculty" className="scroll-mt-28 bg-navy py-16 text-navy-foreground sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-10 flex flex-col items-start justify-between gap-4 border-b border-white/20 pb-5 sm:flex-row sm:items-end">
-          <div>
-            <p className="text-xs font-semibold tracking-widest text-teal">
-              FEATURED FACULTY
-            </p>
-            <h2 className="mt-2 font-serif text-2xl font-bold sm:text-3xl">
-              교수진 소개
-            </h2>
-            <p className="mt-3 text-sm text-navy-foreground/70">
-              서브컬처의 역사와 이론을 이끄는 대표 교원을 소개합니다.
-            </p>
-          </div>
-          <span className="font-mono text-xs text-navy-foreground/50">
-            PRESIDENT&apos;S OFFICE
-          </span>
+        <div className="mb-8 border-b border-white/20 pb-4">
+          <h2 className="font-serif text-2xl font-bold sm:text-3xl">
+            교수진 소개
+          </h2>
         </div>
 
         <div className="grid border border-white/15 bg-white/[0.03] md:grid-cols-12">

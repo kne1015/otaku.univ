@@ -75,21 +75,13 @@ export function CollegesGrid() {
   return (
     <section id="colleges" className="scroll-mt-28 border-b border-border bg-card py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-10 flex flex-col items-start justify-between gap-4 border-b-2 border-navy pb-5 sm:flex-row sm:items-end">
-          <div>
-            <p className="text-xs font-semibold tracking-widest text-teal">
-              COLLEGES &amp; DEPARTMENTS
-            </p>
-            <h2 className="mt-2 font-serif text-2xl font-bold text-foreground sm:text-3xl">
-              단과대학
-            </h2>
-            <p className="mt-3 text-sm text-muted-foreground">
-              {collegesSummary(colleges.length, totalMajors)}
-            </p>
-          </div>
-          <span className="font-mono text-xs text-muted-foreground">
-            {String(colleges.length).padStart(2, "0")} COLLEGES · {totalMajors} DEPARTMENTS
-          </span>
+        <div className="mb-8 flex flex-col items-start justify-between gap-2 border-b-2 border-navy pb-4 sm:flex-row sm:items-end">
+          <h2 className="font-serif text-2xl font-bold text-foreground sm:text-3xl">
+            단과대학
+          </h2>
+          <p className="text-sm text-muted-foreground">
+            {colleges.length}개 단과대학 · {totalMajors}개 학과
+          </p>
         </div>
 
         <div className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">

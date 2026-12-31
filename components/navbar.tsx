@@ -495,8 +495,8 @@ export function Navbar() {
               </button>
               {utilityOpen === "sites" && (
                 <div className="fixed left-3 right-3 top-9 z-30 w-auto border border-border bg-card p-1.5 text-navy sm:absolute sm:left-auto sm:right-0 sm:top-full sm:w-[min(88vw,280px)] shadow-[0_18px_30px_-16px_rgba(11,25,44,0.4)]">
-                  <p className="px-2.5 pb-1.5 pt-1 text-[10px] font-bold tracking-widest text-teal">
-                    QUICK SITES
+                  <p className="px-2.5 pb-1.5 pt-1 text-[11px] font-bold text-teal">
+                    자주 찾는 사이트
                   </p>
                   <ul className="flex flex-col">
                     {quickSites.map((site, index) => (

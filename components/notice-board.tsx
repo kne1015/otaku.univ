@@ -102,15 +102,10 @@ export function NoticeBoard() {
   return (
     <section id="notices" className="scroll-mt-28 bg-background py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-10 flex items-end justify-between gap-4">
-          <div>
-            <p className="text-xs font-semibold tracking-widest text-teal">
-              NOTICE &amp; CALENDAR
-            </p>
-            <h2 className="mt-2 font-serif text-2xl font-bold text-foreground sm:text-3xl">
-              학사공지 &amp; 학사일정
-            </h2>
-          </div>
+        <div className="mb-8 border-b-2 border-navy pb-4">
+          <h2 className="font-serif text-2xl font-bold text-foreground sm:text-3xl">
+            학사공지 &amp; 학사일정
+          </h2>
         </div>
 
         <div className="grid items-start gap-6 lg:grid-cols-3">

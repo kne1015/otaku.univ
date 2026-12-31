@@ -46,7 +46,7 @@ export function AboutIntro() {
             {stats.map((stat) => (
               <div
                 key={stat.label}
-                className="rounded-2xl border border-border bg-background p-6 text-center"
+                className="border border-border bg-background p-6 text-center"
               >
                 <dt className="sr-only">{stat.label}</dt>
                 <dd>
