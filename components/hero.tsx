@@ -54,14 +54,14 @@ const slides: HeroSlide[] = [
     overlay: "bg-navy/80",
   },
   {
-    id: "scholarship",
-    eyebrow: "2027학년도 1학기 · 장학",
-    title: "교내장학금 신청",
-    subtitle: "2027. 1. 11.(월) 09:00 ~ 1. 22.(금) 18:00",
-    description: "성적우수 · 덕질활동 · 동아리활동 · 생활지원 장학금",
-    watermark: "장학",
+    id: "lounge",
+    eyebrow: "학생 커뮤니티 · 일반",
+    title: "오타쿠대학교 라운지 오픈",
+    subtitle: "네이버 카페 상시 운영",
+    description: "자유게시판 · 덕질 후기 · 학과별 교류 · 학우 소통 공간",
+    watermark: "라운지",
     actions: [
-      { label: "장학금 안내 보기", kind: "notice", target: "2027-1-scholarship-application" },
+      { label: "라운지 안내 보기", kind: "notice", target: "otaku-lounge-open" },
       { label: "학사공지 보기", kind: "anchor", target: "#notices" },
     ],
     overlay: "bg-navy/80",
@@ -184,19 +184,6 @@ export function Hero() {
           <p className="mt-5 max-w-2xl text-pretty text-[15px] leading-relaxed text-navy-foreground/80 sm:text-lg">
             애니 / 게임 / 보컬로이드 / 버츄얼 / 특촬 / 동방프로젝트 통합 캠퍼스
           </p>
-          <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
-            <a href="#about" className={actionClass(true)}>
-              대학소개 보기
-            </a>
-            <a
-              href={TIMETABLE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={actionClass(false)}
-            >
-              수강신청 바로가기
-            </a>
-          </div>
         </div>
 
         {/* 회전 무대: 학사 안내가 바뀌는 영역 */}
