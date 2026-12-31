@@ -26,44 +26,44 @@ export function UniversityCrest({ className }: { className?: string }) {
       />
       {/* balanced monogram O + U */}
       <ellipse
-        cx="24"
-        cy="28.5"
-        rx="5.4"
-        ry="7.2"
+        cx="23.3"
+        cy="28.2"
+        rx="6.6"
+        ry="8.8"
         fill="none"
         stroke="currentColor"
-        strokeWidth="2.8"
+        strokeWidth="3.2"
         className="text-teal"
       />
       <path
-        d="M34.6 21.3 V30.3 A5.4 5.4 0 0 0 45.4 30.3 V21.3"
+        d="M34.1 19.4 V30.4 A6.6 6.6 0 0 0 47.3 30.4 V19.4"
         fill="none"
         stroke="currentColor"
-        strokeWidth="2.8"
+        strokeWidth="3.2"
         strokeLinecap="round"
         className="text-navy-foreground"
       />
       {/* bottom ornament */}
       <line
         x1="26.5"
-        y1="45.8"
+        y1="47"
         x2="29.2"
-        y2="45.8"
+        y2="47"
         stroke="currentColor"
         strokeWidth="1"
         strokeLinecap="round"
         className="text-teal"
       />
       <polygon
-        points="32,44.2 33.6,45.8 32,47.4 30.4,45.8"
+        points="32,45.4 33.6,47 32,48.6 30.4,47"
         fill="currentColor"
         className="text-teal"
       />
       <line
         x1="34.8"
-        y1="45.8"
+        y1="47"
         x2="37.5"
-        y2="45.8"
+        y2="47"
         stroke="currentColor"
         strokeWidth="1"
         strokeLinecap="round"
