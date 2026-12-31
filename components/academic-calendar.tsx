@@ -64,9 +64,6 @@ export function AcademicCalendar() {
   const daysInMonth = new Date(CAL_YEAR, month, 0).getDate()
   const monthEvents = eventsByMonth[month] ?? []
 
-  const dayHasEvent = (day: number) =>
-    monthEvents.some((event) => day >= event.day && day <= event.endDay)
-
   const cells: (number | null)[] = [
     ...Array.from({ length: firstWeekday }, () => null),
     ...Array.from({ length: daysInMonth }, (_, i) => i + 1),
@@ -135,22 +132,18 @@ export function AcademicCalendar() {
             if (day === null) {
               return <span key={`blank-${i}`} aria-hidden="true" className="h-8" />
             }
-            const active = dayHasEvent(day)
             const weekday = i % 7
             return (
               <span
                 key={`day-${day}`}
                 className={cn(
                   "relative mx-auto flex h-8 w-8 items-center justify-center font-mono text-[12.5px]",
-                  active
-                    ? "bg-teal font-bold text-teal-foreground"
-                    : weekday === 0
-                      ? "text-[#f08a7a]/90"
-                      : weekday === 6
-                        ? "text-[#7fb4e8]/90"
-                        : "text-navy-foreground/85",
+                  weekday === 0
+                    ? "text-[#f08a7a]/90"
+                    : weekday === 6
+                      ? "text-[#7fb4e8]/90"
+                      : "text-navy-foreground/85",
                 )}
-                aria-label={active ? `${month}월 ${day}일, 학사일정 있음` : undefined}
               >
                 {day}
               </span>
