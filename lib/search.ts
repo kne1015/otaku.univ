@@ -1,4 +1,4 @@
-import { notices, colleges, courses, semesterCalendars } from "./data"
+import { notices, colleges, semesterCalendars } from "./data"
 import { megaMenus, type NavAction } from "./nav"
 
 export type SearchGroup =
@@ -57,7 +57,7 @@ const shortcuts: SearchEntry[] = [
     key: "shortcut-courses",
     group: "바로가기",
     title: "개설강좌",
-    meta: "수강편람 · 학점시수",
+    meta: "학사정보시스템 · 수강신청",
     haystack: "개설강좌 강좌 강의 수강편람 학점시수",
     action: { type: "anchor", href: "#courses" },
   },
@@ -160,14 +160,6 @@ export const searchEntries: SearchEntry[] = [
       action: { type: "anchor" as const, href: "#colleges" },
     })),
   ]),
-  ...courses.map((course) => ({
-    key: `course-${course.title}`,
-    group: "개설강좌" as const,
-    title: course.title,
-    meta: `${course.type} · ${course.credits}`,
-    haystack: `${course.title} ${course.type} ${course.credits}`,
-    action: { type: "anchor" as const, href: "#courses" },
-  })),
 ]
 
 export const SEARCH_GROUP_ORDER: SearchGroup[] = [

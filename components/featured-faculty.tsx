@@ -1,6 +1,5 @@
 import { GraduationCap, FlaskConical, BookOpen } from "lucide-react"
 import { InstagramIcon } from "@/components/instagram-icon"
-import { INSTAGRAM_URL } from "@/lib/nav"
 
 const courses = [
   "보컬로이드역사학개론",
@@ -87,13 +86,13 @@ export function FeaturedFaculty() {
             </div>
 
             <a
-              href={INSTAGRAM_URL}
+              href="https://instagram.com/oshmkufa.2010"
               target="_blank"
               rel="noopener noreferrer"
               className="mt-7 inline-flex w-fit items-center gap-2 bg-teal px-5 py-2.5 text-sm font-bold text-teal-foreground transition-all hover:brightness-110"
             >
               <InstagramIcon className="h-4 w-4" />
-              @otaku.univ
+              @oshmkufa.2010
             </a>
           </div>
         </div>
