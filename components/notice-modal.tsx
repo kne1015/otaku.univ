@@ -13,28 +13,55 @@ type NoticeModalProps = {
   onSelect: (id: string) => void
 }
 
+function renderWithLinks(text: string) {
+  const parts = text.split(/(https?:\/\/[^\s)]+)/g)
+  return parts.map((part, index) =>
+    /^https?:\/\//.test(part) ? (
+      <a
+        key={index}
+        href={part}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-semibold text-teal underline underline-offset-2 transition-colors hover:text-navy break-all"
+      >
+        {part}
+      </a>
+    ) : (
+      part
+    )
+  )
+}
+
 function BodyLine({ line }: { line: string }) {
   if (line.startsWith("※")) {
     return (
-      <p className="mt-2 text-[13px] leading-6 text-muted-foreground">{line}</p>
+      <p className="mt-2 text-[13px] leading-6 text-muted-foreground">
+        {renderWithLinks(line)}
+      </p>
     )
   }
   if (line.startsWith("·")) {
     return (
-      <p className="mt-1 pl-4 text-[14px] leading-6 text-navy/85">{line}</p>
+      <p className="mt-1 pl-4 text-[14px] leading-6 text-navy/85">
+        {renderWithLinks(line)}
+      </p>
     )
   }
   if (line.startsWith("○")) {
-    return <p className="mt-2 text-[14px] leading-7 text-navy">{line}</p>
+    return (
+      <p className="mt-2 text-[14px] leading-7 text-navy">
+        {renderWithLinks(line)}
+      </p>
+    )
   }
   if (line.startsWith("붙임")) {
     return (
       <p className="mt-5 border-t border-border pt-4 text-[13px] leading-6 text-navy/85">
-        {line}
+        {renderWithLinks(line)}
       </p>
     )
   }
-  return <p className="text-[14px] leading-7 text-navy">{line}</p>
+  return <p className="text-[14px] leading-7 text-navy">{renderWithLinks(line)}</p>
 }
 
 export function NoticeModal({

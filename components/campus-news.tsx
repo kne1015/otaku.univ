@@ -16,7 +16,7 @@ const featuredIds = [
   "2027-1-course-registration",
   "2027-jeongsi-application",
   "2027-1-scholarship-application",
-  "2026-2-academic-festival-awards",
+  "otaku-lounge-open",
 ]
 
 const categoryVisual: Record<string, { icon: LucideIcon; accent: string }> = {
