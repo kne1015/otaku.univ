@@ -1,7 +1,8 @@
 "use client"
 
 import { useState } from "react"
-import { ExternalLink, Youtube } from "lucide-react"
+import { ExternalLink } from "lucide-react"
+import { YoutubeIcon } from "@/components/youtube-icon"
 import { InstagramIcon } from "@/components/instagram-icon"
 import { PolicyModal } from "@/components/policy-modal"
 import { TwitterIcon } from "@/components/twitter-icon"
@@ -121,7 +122,7 @@ export function SiteFooter() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 text-[13px] text-navy-foreground/80 transition-colors hover:text-teal"
                   >
-                    <Youtube className="h-4 w-4" />
+                    <YoutubeIcon className="h-4 w-4" />
                     @오타쿠대학교
                   </a>
                 </li>
