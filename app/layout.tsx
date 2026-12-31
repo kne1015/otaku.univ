@@ -21,7 +21,6 @@ export const metadata: Metadata = {
   title: '오타쿠대학교 OTAKU UNIVERSITY | 공식 포털',
   description:
     'Veritas in Otaku — 세상의 모든 덕질이 학문이 되는 곳. 2026학년도 오타쿠대학교 신입생 및 전임교원 모집 안내, 단과대학·학과 요람, 교수진, 수강편람 안내.',
-  generator: 'v0.app',
   icons: {
     icon: [
       {
