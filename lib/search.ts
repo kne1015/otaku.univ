@@ -1,4 +1,4 @@
-import { notices, colleges, semesterCalendars } from "./data"
+import { notices, colleges, semesterCalendars, totalColleges, totalMajors } from "./data"
 import { megaMenus, type NavAction } from "./nav"
 
 export type SearchGroup =
@@ -49,7 +49,7 @@ const shortcuts: SearchEntry[] = [
     key: "shortcut-colleges",
     group: "바로가기",
     title: "단과대학·학과",
-    meta: "11개 단과대학 230개 학과",
+    meta: `${totalColleges}개 단과대학 ${totalMajors}개 학과`,
     haystack: "단과대학 학과 전공 모집단위",
     action: { type: "anchor", href: "#colleges" },
   },

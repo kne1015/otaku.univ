@@ -4,11 +4,12 @@ import { useEffect } from "react"
 import { createPortal } from "react-dom"
 import { ChevronRight, X } from "lucide-react"
 import { UniversityCrest } from "@/components/university-crest"
+import { totalColleges, totalMajors } from "@/lib/data"
 import { openNoticeModal } from "@/lib/nav-actions"
 
 const guideLinks: { label: string; description: string; href: string }[] = [
   { label: "About the University", description: "Idea & vision, school at a glance", href: "#about" },
-  { label: "Colleges & Departments", description: "11 colleges · 230 departments", href: "#colleges" },
+  { label: "Colleges & Departments", description: `${totalColleges} colleges · ${totalMajors} departments`, href: "#colleges" },
   { label: "Featured Faculty", description: "Prof. Labmem, President", href: "#faculty" },
   { label: "Academic Notices", description: "Notice board & announcements", href: "#notices" },
   { label: "Academic Calendar", description: "Spring semester 2027", href: "#calendar" },

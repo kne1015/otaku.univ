@@ -1,4 +1,4 @@
-import { colleges, type NoticeCategory } from "./data"
+import { colleges, totalColleges, totalMajors, type NoticeCategory } from "./data"
 
 export const TIMETABLE_URL = "https://otaku-timetable.vercel.app/"
 export const INSTAGRAM_URL = "https://instagram.com/otaku.univ"
@@ -71,7 +71,7 @@ export const megaMenus: MegaMenu[] = [
         links: [
           { label: "오타쿠대학교 소개", meta: "ABOUT", action: anchor("#about") },
           { label: "이념·비전", meta: "Veritas in Otaku", action: anchor("#about-vision") },
-          { label: "학교 현황", meta: "11개 단과대학 · 230개 학과", action: anchor("#about-status") },
+          { label: "학교 현황", meta: `${totalColleges}개 단과대학 · ${totalMajors}개 학과`, action: anchor("#about-status") },
           { label: "교표·상징", meta: "교표와 교훈", action: anchor("#about-symbol") },
         ],
       },
@@ -99,7 +99,7 @@ export const megaMenus: MegaMenu[] = [
     id: "colleges",
     label: "단과대학·학과",
     eyebrow: "COLLEGES & DEPARTMENTS",
-    heading: "11개 단과대학,\n230개 학과.",
+    heading: `${totalColleges}개 단과대학,\n${totalMajors}개 학과.`,
     description:
       "보컬로이드부터 TCG, 동방프로젝트까지 — 모든 최애가 하나의 학문 분야가 됩니다.",
     entry: { label: "전체 단과대학 보기", action: anchor("#colleges") },
@@ -111,7 +111,7 @@ export const megaMenus: MegaMenu[] = [
       {
         heading: "학과 안내",
         links: [
-          { label: "전체 학과 목록", meta: "230개 학과", action: anchor("#colleges") },
+          { label: "전체 학과 목록", meta: `${totalMajors}개 학과`, action: anchor("#colleges") },
           { label: "학과 검색", meta: "통합검색 열기", action: { type: "search" } },
           { label: "개설강좌(수강편람)", meta: "학점–이론–실습", action: anchor("#courses") },
           { label: "교수진 소개", meta: "FEATURED FACULTY", action: anchor("#faculty") },
@@ -250,8 +250,8 @@ export const quickSites: NavLink[] = [
   { label: "학사정보시스템", meta: "수강신청 · 성적조회", action: link(TIMETABLE_URL) },
   { label: "학사일정", meta: "2027학년도 1학기", action: anchor("#calendar") },
   { label: "학사공지", meta: "공지사항 게시판", action: anchor("#notices") },
-  { label: "개설강좌", meta: "수강편람 · 학점시수", action: anchor("#courses") },
-  { label: "단과대학·학과", meta: "11개 단과대학 230개 학과", action: anchor("#colleges") },
+  { label: "개설강좌", meta: "학사정보시스템 · 수강신청", action: anchor("#courses") },
+  { label: "단과대학·학과", meta: `${totalColleges}개 단과대학 ${totalMajors}개 학과`, action: anchor("#colleges") },
   { label: "부서별 안내", meta: "교무처 · 학생지원처 등", action: anchor("#departments") },
   { label: "사이트맵", meta: "전체 메뉴", action: anchor("#sitemap") },
 ]

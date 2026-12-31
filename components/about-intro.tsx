@@ -1,8 +1,9 @@
 import { UniversityCrest } from "@/components/university-crest"
+import { totalColleges, totalMajors } from "@/lib/data"
 
 const stats = [
-  { value: "11", label: "단과대학" },
-  { value: "230", label: "학과" },
+  { value: String(totalColleges), label: "단과대학" },
+  { value: String(totalMajors), label: "학과" },
   { value: "2026", label: "개교 연도" },
   { value: "∞", label: "오타쿠 연대" },
 ]

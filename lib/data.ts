@@ -763,6 +763,9 @@ export const colleges: College[] = [
   },
 ]
 
+export const totalColleges = colleges.length
+export const totalMajors = colleges.reduce((sum, college) => sum + college.majors.length, 0)
+
 export type Course = {
   title: string
   type: "전공필수" | "전공선택" | "전공심화" | "교양"

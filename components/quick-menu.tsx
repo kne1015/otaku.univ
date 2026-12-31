@@ -11,6 +11,7 @@ import {
   type LucideIcon,
 } from "lucide-react"
 import { NavActionElement } from "@/components/nav-action-element"
+import { totalMajors } from "@/lib/data"
 import { TIMETABLE_URL, type NavAction } from "@/lib/nav"
 
 type QuickMenuItem = {
@@ -43,13 +44,13 @@ const items: QuickMenuItem[] = [
   },
   {
     label: "단과대학·학과",
-    description: "230개 학과",
+    description: `${totalMajors}개 학과`,
     href: "#colleges",
     icon: Landmark,
   },
   {
     label: "개설강좌",
-    description: "수강편람 · 학점시수",
+    description: "학사정보시스템 · 수강신청",
     href: "#courses",
     icon: BookOpen,
   },
