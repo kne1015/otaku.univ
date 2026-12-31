@@ -69,7 +69,7 @@ export function CollegesGrid() {
   const totalMajors = colleges.reduce((sum, c) => sum + c.majors.length, 0)
 
   return (
-    <section id="colleges" className="scroll-mt-24 bg-secondary py-20 sm:py-24">
+    <section id="colleges" className="scroll-mt-28 bg-secondary py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-12 text-center">
           <p className="text-xs font-semibold tracking-widest text-teal">
@@ -90,7 +90,8 @@ export function CollegesGrid() {
             return (
               <article
                 key={college.name}
-                className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card p-6 shadow-sm transition-all hover:-translate-y-1 hover:border-teal/40 hover:shadow-xl hover:shadow-navy/5"
+                id={`college-${i}`}
+                className="group relative flex scroll-mt-28 flex-col overflow-hidden rounded-2xl border border-border bg-card p-6 shadow-sm transition-all hover:-translate-y-1 hover:border-teal/40 hover:shadow-xl hover:shadow-navy/5"
               >
                 <span
                   aria-hidden="true"

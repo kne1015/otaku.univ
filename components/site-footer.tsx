@@ -1,15 +1,34 @@
 "use client"
 
-import { useState } from "react"
-import { ExternalLink } from "lucide-react"
+import { useState, type ChangeEvent } from "react"
+import { ExternalLink, RotateCcw } from "lucide-react"
 import { YoutubeIcon } from "@/components/youtube-icon"
 import { InstagramIcon } from "@/components/instagram-icon"
 import { PolicyModal } from "@/components/policy-modal"
 import { TwitterIcon } from "@/components/twitter-icon"
 import { UniversityCrest } from "@/components/university-crest"
 import { departments, legalDocuments, type LegalDocument } from "@/lib/data"
+import { openPopupZone } from "@/lib/nav-actions"
 
 const TIMETABLE_URL = "https://otaku-timetable.vercel.app/"
+
+const relatedSites: {
+  group: string
+  items: { label: string; href: string }[]
+}[] = [
+  {
+    group: "교내 시스템",
+    items: [{ label: "학사정보시스템 (수강신청)", href: TIMETABLE_URL }],
+  },
+  {
+    group: "공식 채널",
+    items: [
+      { label: "인스타그램 @otaku.univ", href: "https://instagram.com/otaku.univ" },
+      { label: "유튜브 @오타쿠대학교", href: "https://youtube.com/@오타쿠대학교" },
+      { label: "X @otakuuniv", href: "https://x.com/otakuuniv" },
+    ],
+  },
+]
 
 const siteMap: {
   heading: string
@@ -22,6 +41,8 @@ const siteMap: {
       { label: "단과대학·학과", href: "#colleges" },
       { label: "교수진", href: "#faculty" },
       { label: "개설강좌", href: "#courses" },
+      { label: "오타쿠대학교 소식", href: "#news" },
+      { label: "PEOPLE & STUDENTS", href: "#people" },
     ],
   },
   {
@@ -38,8 +59,14 @@ const siteMap: {
 export function SiteFooter() {
   const [openDoc, setOpenDoc] = useState<LegalDocument | null>(null)
 
+  const handleRelatedChange = (event: ChangeEvent<HTMLSelectElement>) => {
+    const href = event.target.value
+    if (href) window.open(href, "_blank", "noopener,noreferrer")
+    event.target.value = ""
+  }
+
   return (
-    <footer id="sitemap" className="scroll-mt-24 bg-navy text-navy-foreground">
+    <footer id="sitemap" className="scroll-mt-28 bg-navy text-navy-foreground">
       {/* 사이트맵 */}
       <div className="border-b border-white/10">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
@@ -144,7 +171,7 @@ export function SiteFooter() {
       </div>
 
       {/* 부서별 안내 */}
-      <div id="departments" className="scroll-mt-24 border-b border-white/10">
+      <div id="departments" className="scroll-mt-28 border-b border-white/10">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
           <h3 className="text-[13px] font-bold text-navy-foreground/85">
             부서별 안내
@@ -172,21 +199,56 @@ export function SiteFooter() {
 
       {/* 약관 및 저작권 */}
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center divide-x divide-white/15 text-[12px]">
-          {legalDocuments.map((doc) => (
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-wrap items-center divide-x divide-white/15 text-[12px]">
+            {legalDocuments.map((doc) => (
+              <button
+                key={doc.id}
+                type="button"
+                onClick={() => setOpenDoc(doc)}
+                className={
+                  doc.id === "privacy"
+                    ? "px-3 pl-0 font-bold text-navy-foreground transition-colors hover:text-teal"
+                    : "px-3 text-navy-foreground/70 transition-colors hover:text-teal"
+                }
+              >
+                {doc.title}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
             <button
-              key={doc.id}
               type="button"
-              onClick={() => setOpenDoc(doc)}
-              className={
-                doc.id === "privacy"
-                  ? "px-3 pl-0 font-bold text-navy-foreground transition-colors hover:text-teal"
-                  : "px-3 text-navy-foreground/70 transition-colors hover:text-teal"
-              }
+              onClick={openPopupZone}
+              className="inline-flex h-9 items-center gap-1.5 border border-white/20 px-3 text-[12px] text-navy-foreground/80 transition-colors hover:border-teal hover:text-teal"
             >
-              {doc.title}
+              <RotateCcw aria-hidden="true" className="h-3.5 w-3.5" />
+              팝업존 다시 보기
             </button>
-          ))}
+            <label htmlFor="related-sites" className="sr-only">
+              관련 사이트
+            </label>
+            <select
+              id="related-sites"
+              defaultValue=""
+              onChange={handleRelatedChange}
+              className="h-9 min-w-[190px] cursor-pointer border border-white/20 bg-[#071322] px-3 text-[12px] text-navy-foreground/85 outline-none transition-colors hover:border-teal focus:border-teal"
+            >
+              <option value="" disabled>
+                관련 사이트 바로가기
+              </option>
+              {relatedSites.map((site) => (
+                <optgroup key={site.group} label={site.group}>
+                  {site.items.map((item) => (
+                    <option key={item.href} value={item.href}>
+                      {item.label}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+          </div>
         </div>
 
         <div className="mt-4 flex flex-col gap-1.5 text-[12px] leading-relaxed text-navy-foreground/55">

@@ -63,6 +63,19 @@ export function NoticeBoard() {
     return () => window.removeEventListener("otaku:open-notice", handler)
   }, [])
 
+  // 메가메뉴의 "입학 공지", "장학 공지" 같은 항목에서 분류 탭을 바꾼다
+  useEffect(() => {
+    const handler = (event: Event) => {
+      const next = (event as CustomEvent<CategoryFilter>).detail
+      if (CATEGORIES.includes(next)) {
+        setCategory(next)
+        setPage(1)
+      }
+    }
+    window.addEventListener("otaku:filter-notices", handler)
+    return () => window.removeEventListener("otaku:filter-notices", handler)
+  }, [])
+
   const selected = openId
     ? (notices.find((notice) => notice.id === openId) ?? null)
     : null
@@ -87,7 +100,7 @@ export function NoticeBoard() {
     "inline-flex h-7 w-7 items-center justify-center border border-border text-navy transition-colors hover:border-teal hover:text-teal disabled:cursor-default disabled:opacity-35 disabled:hover:border-border disabled:hover:text-navy"
 
   return (
-    <section id="notices" className="scroll-mt-24 bg-background py-20 sm:py-24">
+    <section id="notices" className="scroll-mt-28 bg-background py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-10 flex items-end justify-between gap-4">
           <div>

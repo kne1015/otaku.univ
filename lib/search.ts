@@ -1,11 +1,15 @@
 import { notices, colleges, courses, semesterCalendars } from "./data"
+import { megaMenus, type NavAction } from "./nav"
 
-export type SearchGroup = "바로가기" | "공지사항" | "학사일정" | "단과대학·학과" | "개설강좌"
+export type SearchGroup =
+  | "메뉴"
+  | "바로가기"
+  | "공지사항"
+  | "학사일정"
+  | "단과대학·학과"
+  | "개설강좌"
 
-export type SearchAction =
-  | { type: "notice"; id: string }
-  | { type: "anchor"; href: string }
-  | { type: "link"; href: string }
+export type SearchAction = NavAction
 
 export type SearchEntry = {
   key: string
@@ -75,7 +79,48 @@ const shortcuts: SearchEntry[] = [
   },
 ]
 
+/** 메가메뉴에 있는 모든 메뉴 항목을 통합검색 "메뉴" 분류로 노출한다. */
+const menuEntries: SearchEntry[] = (() => {
+  const seen = new Set<string>()
+  const entries: SearchEntry[] = []
+
+  const push = (entry: SearchEntry) => {
+    const signature = `${entry.title}|${JSON.stringify(entry.action)}`
+    if (seen.has(signature)) return
+    seen.add(signature)
+    entries.push(entry)
+  }
+
+  for (const menu of megaMenus) {
+    push({
+      key: `menu-${menu.id}-entry`,
+      group: "메뉴",
+      title: `${menu.label} · ${menu.entry.label}`,
+      meta: menu.eyebrow,
+      haystack: `${menu.label} ${menu.entry.label} ${menu.heading} ${menu.description}`,
+      action: menu.entry.action,
+    })
+
+    for (const column of menu.columns) {
+      column.links.forEach((item, index) => {
+        if (item.action.type === "search") return
+        push({
+          key: `menu-${menu.id}-${column.heading}-${index}`,
+          group: "메뉴",
+          title: item.label,
+          meta: `${menu.label} · ${column.heading}`,
+          haystack: `${item.label} ${item.meta ?? ""} ${column.heading} ${menu.label}`,
+          action: item.action,
+        })
+      })
+    }
+  }
+
+  return entries
+})()
+
 export const searchEntries: SearchEntry[] = [
+  ...menuEntries,
   ...shortcuts,
   ...notices.map((notice) => ({
     key: `notice-${notice.id}`,
@@ -125,7 +170,14 @@ export const searchEntries: SearchEntry[] = [
   })),
 ]
 
-const GROUP_ORDER: SearchGroup[] = ["바로가기", "공지사항", "학사일정", "단과대학·학과", "개설강좌"]
+export const SEARCH_GROUP_ORDER: SearchGroup[] = [
+  "메뉴",
+  "바로가기",
+  "공지사항",
+  "학사일정",
+  "단과대학·학과",
+  "개설강좌",
+]
 
 export type SearchGroupResult = {
   group: SearchGroup
@@ -154,7 +206,7 @@ export function searchSite(query: string, limitPerGroup = 4): SearchGroupResult[
   scored.sort((a, b) => b.score - a.score)
 
   const results: SearchGroupResult[] = []
-  for (const group of GROUP_ORDER) {
+  for (const group of SEARCH_GROUP_ORDER) {
     const entries = scored
       .filter((item) => item.entry.group === group)
       .slice(0, limitPerGroup)

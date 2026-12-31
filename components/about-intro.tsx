@@ -1,3 +1,5 @@
+import { UniversityCrest } from "@/components/university-crest"
+
 const stats = [
   { value: "11", label: "단과대학" },
   { value: "230", label: "학과" },
@@ -7,10 +9,10 @@ const stats = [
 
 export function AboutIntro() {
   return (
-    <section id="about" className="scroll-mt-24 border-b border-border bg-card py-16 sm:py-20">
+    <section id="about" className="scroll-mt-28 border-b border-border bg-card py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-2">
-          <div>
+          <div id="about-vision" className="scroll-mt-28">
             <p className="text-xs font-semibold tracking-widest text-teal">
               ABOUT OTAKU UNIVERSITY
             </p>
@@ -19,13 +21,27 @@ export function AboutIntro() {
             </h2>
             <p className="mt-5 text-pretty leading-relaxed text-muted-foreground">
               오타쿠대학교는 서브컬처를 학문으로 진지하게 연구하는 가상의
-               캠퍼스입니다. 보컬로이드부터 버추얼, 게임, TCG, 동방프로젝트에
+              캠퍼스입니다. 보컬로이드부터 버추얼, 게임, TCG, 동방프로젝트에
               이르기까지 &mdash; 모든 &lsquo;최애&rsquo;는 곧 하나의 학문
               분야입니다. 진리(Veritas)는 언제나 덕질 속에 있습니다.
             </p>
+
+            <div
+              id="about-symbol"
+              className="mt-7 flex scroll-mt-28 items-center gap-4 border border-navy bg-navy p-4 text-navy-foreground"
+            >
+              <UniversityCrest className="h-12 w-12 shrink-0" />
+              <div className="min-w-0">
+                <p className="text-[11px] font-bold tracking-wider text-teal">교표 · 상징</p>
+                <p className="mt-0.5 font-serif text-[15px] font-bold">Veritas in Otaku</p>
+                <p className="mt-0.5 text-[12px] text-navy-foreground/65">
+                  세상의 모든 덕질이 학문이 되는 곳 · SINCE 2026
+                </p>
+              </div>
+            </div>
           </div>
 
-          <dl className="grid grid-cols-2 gap-4">
+          <dl id="about-status" className="grid scroll-mt-28 grid-cols-2 gap-4">
             {stats.map((stat) => (
               <div
                 key={stat.label}

@@ -9,7 +9,7 @@ const courses = [
 
 export function FeaturedFaculty() {
   return (
-    <section id="faculty" className="scroll-mt-24 bg-navy py-20 text-navy-foreground sm:py-24">
+    <section id="faculty" className="scroll-mt-28 bg-navy py-20 text-navy-foreground sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-12 text-center">
           <p className="text-xs font-semibold tracking-widest text-teal">

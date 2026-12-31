@@ -15,7 +15,7 @@ export function AcademicCalendar() {
   return (
     <div
       id="calendar"
-      className="scroll-mt-24 rounded-[2px] border border-navy bg-navy text-navy-foreground"
+      className="scroll-mt-28 rounded-[2px] border border-navy bg-navy text-navy-foreground"
     >
       <div className="border-b border-white/10 px-5 pb-4 pt-5">
         <div className="flex items-center justify-between gap-3">
