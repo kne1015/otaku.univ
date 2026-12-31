@@ -376,12 +376,12 @@ export function Navbar() {
       <div className="relative z-20 border-b border-white/10 bg-[#071322]">
         <div
           ref={utilityRef}
-          className="mx-auto flex h-9 max-w-7xl items-center justify-between gap-2 px-4 text-[11px] text-navy-foreground/70 sm:px-6 lg:px-8"
+          className="mx-auto flex h-9 max-w-7xl items-center justify-between gap-2 px-3 text-[11px] text-navy-foreground/70 sm:px-6 lg:px-8"
         >
           <p className="hidden truncate tracking-wide lg:block">
             세상의 모든 덕질이 학문이 되는 곳 · OTAKU UNIVERSITY
           </p>
-          <ul className="ml-auto flex h-full items-center divide-x divide-white/15">
+          <ul className="ml-auto flex h-full min-w-0 items-center divide-x divide-white/15">
             <li className="hidden h-full px-3 pl-0 lg:block">
               <a
                 href={TIMETABLE_URL}
@@ -417,13 +417,13 @@ export function Navbar() {
                 )}
               >
                 <Bell aria-hidden="true" className="h-3.5 w-3.5" />
-                알림
+                <span className="hidden sm:inline">알림</span>
                 <span className="ml-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-teal px-1 font-mono text-[10px] font-bold leading-none text-white">
                   {latestNotices.length}
                 </span>
               </button>
               {utilityOpen === "notify" && (
-                <div className="absolute right-0 top-full z-30 w-[min(88vw,340px)] border border-border bg-card text-navy shadow-[0_18px_30px_-16px_rgba(11,25,44,0.4)]">
+                <div className="fixed left-3 right-3 top-9 z-30 w-auto border border-border bg-card text-navy sm:absolute sm:left-auto sm:right-0 sm:top-full sm:w-[min(88vw,340px)] shadow-[0_18px_30px_-16px_rgba(11,25,44,0.4)]">
                   <div className="flex items-center justify-between border-b border-border bg-navy px-4 py-2.5 text-navy-foreground">
                     <p className="flex items-center gap-1.5 text-[11px] font-bold tracking-widest text-teal">
                       <Bell aria-hidden="true" className="h-3.5 w-3.5" />
@@ -486,14 +486,15 @@ export function Navbar() {
                   utilityOpen === "sites" && "text-white",
                 )}
               >
-                자주 찾는 사이트
+                <span className="sm:hidden">사이트</span>
+                <span className="hidden sm:inline">자주 찾는 사이트</span>
                 <ChevronDown
                   aria-hidden="true"
                   className={cn("h-3 w-3 transition-transform", utilityOpen === "sites" && "rotate-180")}
                 />
               </button>
               {utilityOpen === "sites" && (
-                <div className="absolute right-0 top-full z-30 w-[min(88vw,280px)] border border-border bg-card p-1.5 text-navy shadow-[0_18px_30px_-16px_rgba(11,25,44,0.4)]">
+                <div className="fixed left-3 right-3 top-9 z-30 w-auto border border-border bg-card p-1.5 text-navy sm:absolute sm:left-auto sm:right-0 sm:top-full sm:w-[min(88vw,280px)] shadow-[0_18px_30px_-16px_rgba(11,25,44,0.4)]">
                   <p className="px-2.5 pb-1.5 pt-1 text-[10px] font-bold tracking-widest text-teal">
                     QUICK SITES
                   </p>
