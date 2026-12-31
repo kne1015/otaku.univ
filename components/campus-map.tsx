@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import { ExternalLink, MapPin, Maximize2, X } from "lucide-react"
 
-const TAKUMI_CHZZK_URL = "https://chzzk.naver.com/0fef560cee186c77f7e86ef61ea9e86"
+const TAKUMI_CHZZK_URL = "https://chzzk.naver.com/0fef560cee186c77f7e276ef61ea9e86"
 
 const facilityGroups = [
   {
