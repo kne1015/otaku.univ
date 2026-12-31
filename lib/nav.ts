@@ -81,7 +81,7 @@ export const megaMenus: MegaMenu[] = [
           { label: "총장 인사말", meta: "라보멤 총장", action: anchor("#faculty") },
           { label: "교수진 소개", meta: "FEATURED FACULTY", action: anchor("#faculty") },
           { label: "부서별 안내", meta: "교무처 · 학생지원처 등", action: anchor("#departments") },
-          { label: "캠퍼스 안내", meta: "오타쿠 캠퍼스", action: anchor("#top") },
+          { label: "캠퍼스 안내", meta: "캠퍼스맵 · 타쿠미", action: anchor("#campus") },
         ],
       },
       {
