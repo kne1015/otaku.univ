@@ -1,5 +1,6 @@
 "use client"
 
+import { Youtube } from "lucide-react"
 import { InstagramIcon } from "@/components/instagram-icon"
 import { TwitterIcon } from "@/components/twitter-icon"
 
@@ -50,6 +51,15 @@ export function Hero() {
           >
             <TwitterIcon className="h-4 w-4" />
             공식 X (@otakuuniv)
+          </a>
+          <a
+            href="https://youtube.com/@오타쿠대학교"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-navy-foreground/30 bg-navy-foreground/5 px-7 py-3.5 text-sm font-bold text-navy-foreground backdrop-blur transition-colors hover:bg-navy-foreground/10"
+          >
+            <Youtube className="h-4 w-4" />
+            공식 유튜브 (@오타쿠대학교)
           </a>
            
         </div>
