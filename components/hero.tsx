@@ -200,8 +200,8 @@ export function Hero() {
         </div>
 
         {/* 회전 무대: 학사 안내가 바뀌는 영역 */}
-        <div className="mt-10 border-t border-white/15 pt-8 sm:mt-12 sm:pt-10">
-          <div className="grid min-h-[220px] sm:min-h-[240px] lg:min-h-[260px]">
+        <div className="mt-8 border-t border-white/15 pt-6 sm:mt-10 sm:pt-8">
+          <div className="grid min-h-[150px] sm:min-h-[170px] lg:min-h-[185px]">
             {slides.map((slide, i) => {
               const active = i === index
               return (
@@ -222,24 +222,24 @@ export function Hero() {
                   {slide.watermark && (
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute right-0 top-1/2 hidden -translate-y-1/2 select-none font-serif text-[128px] font-black leading-none tracking-tight text-white/[0.07] lg:block"
+                      className="pointer-events-none absolute right-0 top-1/2 hidden -translate-y-1/2 select-none font-serif text-[76px] font-black leading-none tracking-tight text-white/[0.07] lg:block"
                     >
                       {slide.watermark}
                     </span>
                   )}
-                  <p className="mb-4 inline-flex w-fit items-center gap-2 rounded-full border border-teal/40 bg-teal/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-teal">
+                  <p className="mb-2.5 inline-flex w-fit items-center gap-2 rounded-full border border-teal/40 bg-teal/10 px-3 py-1 text-[11px] font-semibold tracking-wide text-teal">
                     {slide.eyebrow}
                   </p>
-                  <h2 className="max-w-3xl text-balance font-serif text-3xl font-black leading-tight sm:text-4xl lg:text-5xl">
+                  <h2 className="max-w-3xl text-balance font-serif text-xl font-black leading-tight sm:text-2xl lg:text-3xl">
                     {slide.title}
-                    <span className="mt-3 block text-xl font-bold text-teal sm:text-2xl lg:text-3xl">
+                    <span className="mt-1.5 block text-sm font-bold text-teal sm:text-base lg:text-lg">
                       {slide.subtitle}
                     </span>
                   </h2>
-                  <p className="mt-5 max-w-2xl text-pretty text-[15px] leading-relaxed text-navy-foreground/80 sm:text-lg">
+                  <p className="mt-3 max-w-2xl text-pretty text-[13px] leading-relaxed text-navy-foreground/80 sm:text-sm">
                     {slide.description}
                   </p>
-                  <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+                  <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2.5 [&>a]:px-4 [&>a]:py-2 [&>a]:text-[13px] [&>button]:px-4 [&>button]:py-2 [&>button]:text-[13px]">
                     {slide.actions.map((action, actionIndex) =>
                       renderAction(action, actionIndex === 0),
                     )}
