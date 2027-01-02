@@ -204,6 +204,30 @@ function AttendanceCard({
 /* 2️⃣ 오늘의 학식 카드                                                  */
 /* ------------------------------------------------------------------ */
 
+/** 6500 → "6,500원" (SSR/CSR 동일 결과를 위해 직접 천 단위 구분) */
+function formatPrice(price: number): string {
+  return `${String(price).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}원`
+}
+
+function PriceBadge({ menu, size = "md" }: { menu: CafeteriaMenu; size?: "sm" | "md" }) {
+  return (
+    <span
+      className={cn(
+        "inline-flex shrink-0 items-center gap-1 border border-navy bg-navy font-mono font-bold leading-none text-navy-foreground",
+        size === "sm" ? "px-1.5 py-0.5 text-[11px]" : "px-2.5 py-1 text-[14px] sm:text-[15px]",
+      )}
+      aria-label={`정식 가격 ${formatPrice(menu.price)}`}
+    >
+      {size === "md" && (
+        <span aria-hidden="true" className="text-[9px] font-bold tracking-[0.14em] text-teal">
+          PRICE
+        </span>
+      )}
+      {formatPrice(menu.price)}
+    </span>
+  )
+}
+
 function DishList({ menu }: { menu: CafeteriaMenu }) {
   return (
     <div>
@@ -269,11 +293,14 @@ function CafeteriaCard({
         <p className="mt-2 break-keep font-serif text-[14px] font-bold leading-snug text-navy">
           {menu.name}
         </p>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">
-          <span className="font-semibold text-teal">오늘의 정식 {menuNumber} / {CAFETERIA_MENUS.length}</span>
-          <span aria-hidden="true"> · </span>
-          총 {menu.dishes.length}가지
-        </p>
+        <div className="mt-1 flex flex-wrap items-center justify-between gap-1.5">
+          <p className="text-[11px] text-muted-foreground">
+            <span className="font-semibold text-teal">오늘의 정식 {menuNumber} / {CAFETERIA_MENUS.length}</span>
+            <span aria-hidden="true"> · </span>
+            총 {menu.dishes.length}가지
+          </p>
+          <PriceBadge menu={menu} size="sm" />
+        </div>
 
         <button
           type="button"
@@ -321,10 +348,13 @@ function CafeteriaCard({
           <p className="text-[11px] font-semibold text-teal">
             오늘의 정식 {menuNumber} / {CAFETERIA_MENUS.length}
           </p>
-          <h4 className="mt-1 break-keep font-serif text-[20px] font-bold leading-tight text-navy">
-            {menu.name}
-          </h4>
-          <p className="mt-1 text-[12px] text-muted-foreground">{menu.tagline}</p>
+          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1.5">
+            <h4 className="break-keep font-serif text-[20px] font-bold leading-tight text-navy">
+              {menu.name}
+            </h4>
+            <PriceBadge menu={menu} />
+          </div>
+          <p className="mt-1.5 text-[12px] text-muted-foreground">{menu.tagline}</p>
           <div className="mt-3 border-t border-border pt-3">
             <DishList menu={menu} />
           </div>

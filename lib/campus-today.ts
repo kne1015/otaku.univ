@@ -205,6 +205,8 @@ export type CafeteriaMenu = {
   shortName: string
   image: string
   tagline: string
+  /** 학생식당 정식 가격 (원) */
+  price: number
   dishes: string[]
 }
 
@@ -215,6 +217,7 @@ export const CAFETERIA_MENUS: CafeteriaMenu[] = [
     shortName: "보컬로이드정식",
     image: "/cafeteria/vocaloid.jpg",
     tagline: "노래하는 보컬로이드들의 한 상",
+    price: 6500,
     dishes: [
       "카이토의 아이스크림",
       "시유의 홍시",
@@ -235,6 +238,7 @@ export const CAFETERIA_MENUS: CafeteriaMenu[] = [
     shortName: "동방프로젝트정식",
     image: "/cafeteria/touhou.jpg",
     tagline: "환상향에서 차려 낸 한 상",
+    price: 6900,
     dishes: [
       "키리사메 마리사의 버섯",
       "치르노의 비프스튜파이",
@@ -255,6 +259,7 @@ export const CAFETERIA_MENUS: CafeteriaMenu[] = [
     shortName: "원피스정식",
     image: "/cafeteria/onepiece.jpg",
     tagline: "밀짚모자 일당의 한 상",
+    price: 8500,
     dishes: [
       "거프의 과자",
       "고무고무열매",
@@ -275,6 +280,7 @@ export const CAFETERIA_MENUS: CafeteriaMenu[] = [
     shortName: "슈타인즈게이트정식",
     image: "/cafeteria/steinsgate.jpg",
     tagline: "미래 가젯 연구소의 한 상",
+    price: 5900,
     dishes: [
       "미래 가젯 연구소의 겔바나",
       "마유리의 쥬시 가라아게 넘버원!!",
