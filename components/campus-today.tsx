@@ -7,8 +7,6 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
-  ChevronsLeft,
-  ChevronsRight,
   Maximize2,
   RefreshCw,
   Stamp,
@@ -427,7 +425,7 @@ function AnimeCard({
 }
 
 /* ------------------------------------------------------------------ */
-/* 모바일 동그라미 버튼                                                  */
+/* 우하단 동그라미 버튼 (데스크톱·모바일 공통)                              */
 /* ------------------------------------------------------------------ */
 
 function MobileFab({
@@ -449,10 +447,10 @@ function MobileFab({
       onClick={onClick}
       disabled={disabled}
       aria-label={badge ? `${label} (오늘 출석 전)` : label}
-      className="relative flex h-[58px] w-[58px] flex-col items-center justify-center gap-0.5 rounded-full border border-navy/15 bg-white text-navy shadow-[0_8px_20px_-6px_rgba(11,25,44,0.38)] transition-transform active:scale-95"
+      className="relative flex h-[58px] w-[58px] flex-col items-center justify-center gap-0.5 rounded-full border border-navy/15 bg-white text-navy shadow-[0_8px_20px_-6px_rgba(11,25,44,0.38)] transition-all duration-150 hover:-translate-y-0.5 hover:border-teal/50 hover:shadow-[0_12px_26px_-8px_rgba(11,25,44,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 active:scale-95 disabled:opacity-60 md:h-16 md:w-16 md:gap-1"
     >
-      <Icon aria-hidden="true" className="h-[18px] w-[18px]" />
-      <span className="text-[10px] font-bold leading-none">{label}</span>
+      <Icon aria-hidden="true" className="h-[18px] w-[18px] md:h-5 md:w-5" />
+      <span className="text-[10px] font-bold leading-none md:text-[11px]">{label}</span>
       {badge && (
         <span
           aria-hidden="true"
@@ -472,7 +470,6 @@ export function CampusToday() {
   const [todayKey, setTodayKey] = useState("")
   const [dayIndex, setDayIndex] = useState(0)
   const [attendance, setAttendance] = useState<AttendanceData>(() => emptyAttendance())
-  const [collapsed, setCollapsed] = useState(false)
   const [foodOffset, setFoodOffset] = useState(0)
   const [animeOffset, setAnimeOffset] = useState(0)
   const [modal, setModal] = useState<ModalState | null>(null)
@@ -493,12 +490,6 @@ export function CampusToday() {
     }
     setMounted(true)
   }, [])
-
-  // 데스크톱 접기 상태를 페이지 여백(.site-shell)에 반영
-  useEffect(() => {
-    document.body.classList.toggle("campus-rail-collapsed", collapsed)
-    return () => document.body.classList.remove("campus-rail-collapsed")
-  }, [collapsed])
 
   // 페이지를 열어 둔 채 한국 시간 자정을 넘기면 날짜를 다시 계산
   useEffect(() => {
@@ -598,97 +589,8 @@ export function CampusToday() {
 
   return (
     <>
-      {/* ---------- 데스크톱 (xl ≥ 1280px): 오른쪽 세로 고정 레일 ---------- */}
-      <aside
-        aria-label="오늘의 캠퍼스"
-        className={cn(
-          "fixed right-0 top-0 z-40 hidden h-screen flex-col border-l border-border bg-card transition-[width] duration-200 xl:flex",
-          collapsed ? "w-[52px]" : "w-[300px]",
-        )}
-      >
-        {collapsed ? (
-          <button
-            type="button"
-            onClick={() => setCollapsed(false)}
-            aria-label="오늘의 캠퍼스 펼치기"
-            className="group flex h-full w-full flex-col items-center gap-3 pt-4"
-          >
-            <span className="flex h-9 w-9 items-center justify-center border border-border bg-secondary text-navy transition-colors group-hover:border-teal group-hover:text-teal">
-              <ChevronsLeft aria-hidden="true" className="h-4 w-4" />
-            </span>
-            <span
-              className="font-serif text-[12px] font-bold tracking-[0.22em] text-navy"
-              style={{ writingMode: "vertical-rl" }}
-            >
-              오늘의 캠퍼스
-            </span>
-            {mounted && !checkedToday && (
-              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-red-500" />
-            )}
-          </button>
-        ) : (
-          <>
-            <div className="flex shrink-0 items-center justify-between gap-2 bg-navy px-4 py-3 text-navy-foreground">
-              <div className="flex items-center gap-2">
-                <UniversityCrest className="h-5 w-5 shrink-0" />
-                <div className="leading-none">
-                  <p className="font-serif text-[14px] font-bold">오늘의 캠퍼스</p>
-                  <p className="mt-1 text-[9px] font-semibold tracking-[0.18em] text-teal">
-                    TODAY ON CAMPUS
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setCollapsed(true)}
-                aria-label="오늘의 캠퍼스 접기"
-                className="inline-flex h-7 w-7 items-center justify-center text-navy-foreground/70 transition-colors hover:text-white"
-              >
-                <ChevronsRight aria-hidden="true" className="h-4 w-4" />
-              </button>
-            </div>
-
-            <div className="flex-1 space-y-3 overflow-y-auto bg-background p-3">
-              {mounted ? (
-                <>
-                  <section className="border border-border bg-card p-3.5">
-                    <AttendanceCard
-                      todayKey={todayKey}
-                      attendance={attendance}
-                      checkedToday={checkedToday}
-                      onStamp={handleStamp}
-                    />
-                  </section>
-                  <section className="border border-border bg-card p-3.5">
-                    <CafeteriaCard
-                      menu={menu}
-                      todayKey={todayKey}
-                      menuNumber={menuNumber}
-                      onOpen={() => setModal({ kind: "cafeteria", wide: true })}
-                    />
-                  </section>
-                  <section className="border border-border bg-card p-3.5">
-                    <AnimeCard
-                      anime={anime}
-                      animeNumber={animeNumber}
-                      onNext={() => setAnimeOffset((v) => v + 1)}
-                    />
-                  </section>
-                </>
-              ) : (
-                <div aria-hidden="true" className="space-y-3">
-                  <div className="h-[248px] border border-border bg-card" />
-                  <div className="h-[232px] border border-border bg-card" />
-                  <div className="h-[236px] border border-border bg-card" />
-                </div>
-              )}
-            </div>
-          </>
-        )}
-      </aside>
-
-      {/* ---------- 모바일 (< xl): 우하단 동그라미 3개 ---------- */}
-      <div className="fixed bottom-4 right-3 z-30 flex flex-col gap-2.5 xl:hidden">
+      {/* ---------- 데스크톱·모바일 공통: 우하단 동그라미 3개 ---------- */}
+      <div className="fixed bottom-4 right-3 z-30 flex flex-col gap-2.5 md:bottom-6 md:right-6 md:gap-3">
         <MobileFab
           label="출첵"
           icon={CalendarCheck}
