@@ -66,6 +66,7 @@ const items: QuickMenuItem[] = [
 const hotlinks: { label: string; action: NavAction }[] = [
   { label: "2027-1학기 수강신청 안내", action: { type: "notice", id: "2027-1-course-registration" } },
   { label: "2027학년도 정시모집 원서접수", action: { type: "notice", id: "2027-jeongsi-application" } },
+  { label: "타쿠미 데뷔 방송 안내", action: { type: "notice", id: "takumi-debut-broadcast" } },
   { label: "동계 방학 중 중앙도서관 운영시간", action: { type: "notice", id: "winter-library-hours" } },
   { label: "학사일정", action: { type: "anchor", href: "#calendar" } },
   { label: "개설강좌", action: { type: "anchor", href: "#courses" } },

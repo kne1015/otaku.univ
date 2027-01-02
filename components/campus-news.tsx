@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils"
 const featuredIds = [
   "2027-1-course-registration",
   "2027-jeongsi-application",
-  "2026-2-grades-inquiry",
+  "takumi-debut-broadcast",
   "otaku-lounge-open",
 ]
 
