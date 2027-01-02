@@ -213,16 +213,11 @@ function PriceBadge({ menu, size = "md" }: { menu: CafeteriaMenu; size?: "sm" | 
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center gap-1 border border-navy bg-navy font-mono font-bold leading-none text-navy-foreground",
-        size === "sm" ? "px-1.5 py-0.5 text-[11px]" : "px-2.5 py-1 text-[14px] sm:text-[15px]",
+        "inline-flex shrink-0 items-center font-bold leading-none tabular-nums text-navy",
+        size === "sm" ? "text-[12px]" : "text-[14px] sm:text-[15px]",
       )}
       aria-label={`정식 가격 ${formatPrice(menu.price)}`}
     >
-      {size === "md" && (
-        <span aria-hidden="true" className="text-[9px] font-bold tracking-[0.14em] text-teal">
-          PRICE
-        </span>
-      )}
       {formatPrice(menu.price)}
     </span>
   )
