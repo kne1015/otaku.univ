@@ -79,7 +79,7 @@ export const megaMenus: MegaMenu[] = [
         heading: "총장·교수진",
         links: [
           { label: "총장 인사말", meta: "라보멤 총장", action: anchor("#faculty") },
-          { label: "교수진 소개", meta: "FEATURED FACULTY", action: anchor("#faculty") },
+          { label: "총장소개", meta: "FEATURED FACULTY", action: anchor("#faculty") },
           { label: "부서별 안내", meta: "교무처 · 학생지원처 등", action: anchor("#departments") },
           { label: "캠퍼스 안내", meta: "캠퍼스맵 · 타쿠미", action: anchor("#campus") },
         ],
@@ -114,7 +114,7 @@ export const megaMenus: MegaMenu[] = [
           { label: "전체 학과 목록", meta: `${totalMajors}개 학과`, action: anchor("#colleges") },
           { label: "학과 검색", meta: "통합검색 열기", action: { type: "search" } },
           { label: "개설강좌(수강편람)", meta: "학점–이론–실습", action: anchor("#courses") },
-          { label: "교수진 소개", meta: "FEATURED FACULTY", action: anchor("#faculty") },
+          { label: "총장소개", meta: "FEATURED FACULTY", action: anchor("#faculty") },
         ],
       },
       {
