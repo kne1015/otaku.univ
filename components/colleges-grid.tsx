@@ -15,8 +15,6 @@ import {
 } from "lucide-react"
 import { colleges, type College } from "@/lib/data"
 import {
-  ANIME_DEPARTMENTS,
-  ANIME_ELECTIVES,
   ANIME_PREVIEW_MAJORS,
   ANIME_TOTAL_COUNT,
 } from "@/lib/anime-departments"
@@ -79,7 +77,7 @@ function collegesSummary(n: number, m: number) {
 
 const ANIME_COLLEGE_NAME = "애니메이션대학"
 
-/** 애니메이션대학 카드: 249개 학과를 쏟아 붓지 않고 대표 학과 + 팝업 버튼만 보여 준다 */
+/** 애니메이션대학 카드: 297개 학과를 쏟아 붓지 않고 대표 학과 + 팝업 버튼만 보여 준다 */
 function AnimeDirectoryTrigger({ onOpen }: { onOpen: () => void }) {
   return (
     <div className="mt-4 border-t border-border pt-3.5">
@@ -94,7 +92,7 @@ function AnimeDirectoryTrigger({ onOpen }: { onOpen: () => void }) {
         ))}
       </ul>
       <p className="mt-3 text-[11px] text-muted-foreground">
-        전공 학과 {ANIME_DEPARTMENTS.length}개 · 선택교양 {ANIME_ELECTIVES.length}개 수록
+        전체 {ANIME_TOTAL_COUNT}개 학과 수록
       </p>
       <button
         type="button"
@@ -102,7 +100,7 @@ function AnimeDirectoryTrigger({ onOpen }: { onOpen: () => void }) {
         aria-haspopup="dialog"
         className="mt-2 inline-flex w-full items-center justify-between gap-2 border border-navy bg-navy px-3.5 py-2.5 text-left text-xs font-bold text-navy-foreground transition-colors hover:border-teal hover:bg-teal"
       >
-        <span>전체 학과 · 선택교양 보기 ({ANIME_TOTAL_COUNT})</span>
+        <span>전체 학과 보기 ({ANIME_TOTAL_COUNT})</span>
         <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
       </button>
     </div>

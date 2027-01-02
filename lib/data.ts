@@ -436,7 +436,7 @@ export const colleges: College[] = [
   {
     name: "애니메이션대학",
     tagline: "서사와 작화, 그리고 세계관의 탐구",
-    // 249개 전공 학과 전체 목록은 lib/anime-departments.ts 에서 관리한다
+    // 297개 학과 전체 목록은 lib/anime-departments.ts 에서 관리한다
     majors: ANIME_DEPARTMENTS,
     icon: "film",
   },

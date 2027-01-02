@@ -5,7 +5,7 @@ import { Search, X } from "lucide-react"
 import { UniversityCrest } from "@/components/university-crest"
 import {
   ANIME_DEPARTMENTS,
-  ANIME_ELECTIVES,
+  ANIME_TOTAL_COUNT,
   CHOSUNG_ALL,
   CHOSUNG_FILTERS,
   getChosung,
@@ -14,15 +14,7 @@ import {
 } from "@/lib/anime-departments"
 import { cn } from "@/lib/utils"
 
-type DirectoryTab = "majors" | "electives"
-
-const TABS: { key: DirectoryTab; label: string; count: number }[] = [
-  { key: "majors", label: "전공 학과", count: ANIME_DEPARTMENTS.length },
-  { key: "electives", label: "선택교양 · 이름 긴 애니", count: ANIME_ELECTIVES.length },
-]
-
 export function AnimeDepartmentModal({ onClose }: { onClose: () => void }) {
-  const [tab, setTab] = useState<DirectoryTab>("majors")
   const [query, setQuery] = useState("")
   const [chosung, setChosung] = useState<ChosungFilter>(CHOSUNG_ALL)
   const closeRef = useRef<HTMLButtonElement>(null)
@@ -48,21 +40,19 @@ export function AnimeDepartmentModal({ onClose }: { onClose: () => void }) {
     return () => window.removeEventListener("keydown", onKeyDown)
   }, [onClose])
 
-  const source = tab === "majors" ? ANIME_DEPARTMENTS : ANIME_ELECTIVES
   const normalizedQuery = normalizeQuery(query)
 
   const filtered = useMemo(() => {
-    return source.filter((item) => {
-      if (chosung !== CHOSUNG_ALL && getChosung(item) !== chosung) return false
-      if (normalizedQuery && !normalizeQuery(item).includes(normalizedQuery)) return false
+    return ANIME_DEPARTMENTS.filter((department) => {
+      if (chosung !== CHOSUNG_ALL && getChosung(department) !== chosung) return false
+      if (normalizedQuery && !normalizeQuery(department).includes(normalizedQuery)) return false
       return true
     })
-  }, [source, chosung, normalizedQuery])
+  }, [chosung, normalizedQuery])
 
   const isFiltering = normalizedQuery.length > 0 || chosung !== CHOSUNG_ALL
 
-  function switchTab(next: DirectoryTab) {
-    setTab(next)
+  function resetFilters() {
     setQuery("")
     setChosung(CHOSUNG_ALL)
   }
@@ -78,7 +68,7 @@ export function AnimeDepartmentModal({ onClose }: { onClose: () => void }) {
         aria-modal="true"
         aria-labelledby="anime-directory-title"
         onClick={(event) => event.stopPropagation()}
-        className="flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-none bg-card text-card-foreground shadow-2xl sm:max-h-[86vh] sm:max-w-[680px] lg:max-w-[840px]"
+        className="flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-none bg-card text-card-foreground shadow-2xl sm:max-h-[86vh] sm:max-w-[680px] lg:max-w-[920px]"
       >
         {/* 상단 바 */}
         <div className="flex shrink-0 items-center justify-between gap-3 bg-navy px-4 py-3 text-navy-foreground sm:px-5">
@@ -89,7 +79,7 @@ export function AnimeDepartmentModal({ onClose }: { onClose: () => void }) {
                 애니메이션대학 학과 디렉터리
               </p>
               <p className="mt-1 truncate text-[9px] font-semibold tracking-[0.18em] text-teal sm:text-[10px]">
-                SCHOOL OF ANIMATION · {ANIME_DEPARTMENTS.length + ANIME_ELECTIVES.length} COURSES
+                SCHOOL OF ANIMATION · {ANIME_TOTAL_COUNT} DEPARTMENTS
               </p>
             </div>
           </div>
@@ -104,30 +94,6 @@ export function AnimeDepartmentModal({ onClose }: { onClose: () => void }) {
           </button>
         </div>
 
-        {/* 탭 */}
-        <div className="grid shrink-0 grid-cols-2 border-b border-border bg-card">
-          {TABS.map((item) => {
-            const active = tab === item.key
-            return (
-              <button
-                key={item.key}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => switchTab(item.key)}
-                className={cn(
-                  "border-b-2 px-2 py-2.5 text-center text-[11px] font-bold leading-tight transition-colors sm:text-xs",
-                  active
-                    ? "border-teal bg-accent text-navy"
-                    : "border-transparent bg-card text-muted-foreground hover:text-navy",
-                )}
-              >
-                {item.label} ({item.count})
-              </button>
-            )
-          })}
-        </div>
-
         {/* 검색 · 초성 필터 */}
         <div className="shrink-0 space-y-2 border-b border-border bg-card px-3 py-3 sm:px-5">
           <div className="relative">
@@ -139,10 +105,8 @@ export function AnimeDepartmentModal({ onClose }: { onClose: () => void }) {
               type="text"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder={
-                tab === "majors" ? "학과명 검색 (예: 프리렌, 초카구야)" : "제목 검색 (예: 이세계, 소꿉친구)"
-              }
-              aria-label="학과 및 선택교양 검색"
+              placeholder="학과명 검색 (예: 프리렌, 초카구야, 이세계)"
+              aria-label="애니메이션대학 학과 검색"
               className="w-full border border-border bg-background py-2 pl-9 pr-9 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-teal"
             />
             {query && (
@@ -187,17 +151,14 @@ export function AnimeDepartmentModal({ onClose }: { onClose: () => void }) {
                 </>
               ) : (
                 <>
-                  전체 <strong className="font-bold text-navy">{source.length}개</strong>
+                  전체 <strong className="font-bold text-navy">{ANIME_TOTAL_COUNT}개 학과</strong>
                 </>
               )}
             </span>
             {isFiltering && (
               <button
                 type="button"
-                onClick={() => {
-                  setQuery("")
-                  setChosung(CHOSUNG_ALL)
-                }}
+                onClick={resetFilters}
                 className="font-semibold text-teal transition-colors hover:text-navy"
               >
                 필터 초기화
@@ -216,37 +177,20 @@ export function AnimeDepartmentModal({ onClose }: { onClose: () => void }) {
               </p>
               <button
                 type="button"
-                onClick={() => {
-                  setQuery("")
-                  setChosung(CHOSUNG_ALL)
-                }}
+                onClick={resetFilters}
                 className="border border-navy px-3 py-1.5 text-xs font-bold text-navy transition-colors hover:bg-navy hover:text-navy-foreground"
               >
                 필터 초기화
               </button>
             </div>
-          ) : tab === "majors" ? (
-            <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-4">
-              {filtered.map((major) => (
-                <li
-                  key={major}
-                  className="flex min-w-0 items-center border border-border bg-card px-2.5 py-2 text-[12px] font-medium leading-snug text-secondary-foreground break-words"
-                >
-                  {major}
-                </li>
-              ))}
-            </ul>
           ) : (
-            <ul className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
-              {filtered.map((title) => (
+            <ul className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 lg:grid-cols-3">
+              {filtered.map((department) => (
                 <li
-                  key={title}
-                  className="flex min-w-0 items-start gap-2 border border-border bg-card px-3 py-2.5 text-[12px] font-medium leading-relaxed text-secondary-foreground sm:text-[13px]"
+                  key={department}
+                  className="min-w-0 break-words border border-border bg-card px-3 py-2 text-[12.5px] font-medium leading-snug text-secondary-foreground sm:text-[13px]"
                 >
-                  <span aria-hidden="true" className="mt-0.5 shrink-0 font-serif text-[11px] font-bold text-teal">
-                    교양
-                  </span>
-                  <span className="min-w-0 break-words">{title}</span>
+                  {department}
                 </li>
               ))}
             </ul>
