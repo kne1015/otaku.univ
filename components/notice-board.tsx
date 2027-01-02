@@ -189,7 +189,7 @@ export function NoticeBoard() {
                           </span>
                         ) : (
                           <span className="font-mono text-[12px] text-muted-foreground">
-                            {notice.no}
+                            {notice.no ?? "—"}
                           </span>
                         )}
                       </td>
