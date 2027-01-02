@@ -153,3 +153,20 @@
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* 오늘의 캠퍼스: 데스크톱(xl ≥ 1280px) 오른쪽 고정 레일 폭만큼 본문을 비워 둔다 */
+@media (min-width: 1280px) {
+  .site-shell {
+    margin-right: 300px;
+    transition: margin-right 200ms ease;
+  }
+  body.campus-rail-collapsed .site-shell {
+    margin-right: 52px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-shell {
+    transition: none;
+  }
+}

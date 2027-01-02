@@ -10,24 +10,28 @@ import { CampusMap } from "@/components/campus-map"
 import { CourseCatalog } from "@/components/course-catalog"
 import { SiteFooter } from "@/components/site-footer"
 import { PopupZone } from "@/components/popup-zone"
+import { CampusToday } from "@/components/campus-today"
 
 export default function Page() {
   return (
-    <div className="min-h-screen bg-background">
-      <Navbar />
-      <main>
-        <Hero />
-        <QuickMenu />
-        <AboutIntro />
-        <NoticeBoard />
-        <CampusNews />
-        <CollegesGrid />
-        <FeaturedFaculty />
-        <CampusMap />
-        <CourseCatalog />
-      </main>
-      <SiteFooter />
-      <PopupZone />
-    </div>
+    <>
+      <div className="site-shell min-h-screen bg-background">
+        <Navbar />
+        <main>
+          <Hero />
+          <QuickMenu />
+          <AboutIntro />
+          <NoticeBoard />
+          <CampusNews />
+          <CollegesGrid />
+          <FeaturedFaculty />
+          <CampusMap />
+          <CourseCatalog />
+        </main>
+        <SiteFooter />
+        <PopupZone />
+      </div>
+      <CampusToday />
+    </>
   )
 }
